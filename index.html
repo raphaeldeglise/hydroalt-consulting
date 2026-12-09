@@ -1,463 +1,2036 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B2545">
     <title id="doc-title">HydroAlt Consulting | Expert Indépendant Alternateurs Hydroélectriques</title>
-    
-    <!-- Balises SEO et Open Graph -->
-    <meta name="description" content="HydroAlt Consulting - Expertise indépendante en suivi de fabrication, contrôle qualité, inspections visuelles et essais de recette d'alternateurs hydroélectriques par Raphaël Déglise-Favre.">
-    <meta name="keywords" content="alternateur hydroélectrique, suivi de fabrication, audit usine, stators, rotors, barres Roebel, essais haute tension, HydroAlt Consulting, Raphaël Déglise-Favre">
+
+    <!-- SEO -->
+    <meta name="description" id="meta-description" content="HydroAlt Consulting — Expertise indépendante en revue documentaire, suivi de fabrication usine, contrôle qualité et essais électriques d'alternateurs hydroélectriques par Raphaël Déglise-Favre.">
     <meta name="author" content="Raphaël Déglise-Favre">
-    
-    <!-- URL Canonique -->
     <link rel="canonical" href="https://hydroalt-consulting.com/">
 
-    <!-- Réseaux sociaux (LinkedIn / Open Graph) -->
+    <!-- Favicon SVG intégré (aucune requête réseau, zéro 404) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ffffff'/%3E%3Cpath d='M22 20V80M22 50H52C65 50 78 30 78 20C78 50 52 65 78 80' stroke='%230B2545' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M22 52C35 42 45 42 55 52C65 62 75 62 85 52' stroke='%2300A8E8' stroke-width='5' fill='none'/%3E%3Cpath d='M78 18C78 18 84 26 84 30C84 33 81 36 78 36C75 36 72 33 72 30C72 26 78 18 78 18Z' fill='%2300A8E8'/%3E%3Cpath d='M50 44L46 52H51L47 60' stroke='%23D4AF37' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+
+    <!-- Open Graph (LinkedIn / Partage social) -->
     <meta property="og:title" content="HydroAlt Consulting | Expert Indépendant Alternateurs Hydroélectriques">
-    <meta property="og:description" content="Suivi de fabrication, contrôle qualité et essais d'alternateurs hydroélectriques pour tous vos projets mondiaux.">
+    <meta property="og:description" content="Revue documentaire, suivi de fabrication en usine, contrôle qualité et essais électriques BT/HT d'alternateurs hydroélectriques dans le monde entier.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hydroalt-consulting.com/">
     <meta property="og:site_name" content="HydroAlt Consulting">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:image" content="https://hydroalt-consulting.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="HydroAlt Consulting — Expertise indépendante alternateurs hydroélectriques">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            blue: '#0B2545',
-                            accent: '#134074',
-                            cyan: '#00A8E8',
-                            gold: '#D4AF37',
-                            light: '#EEF4F8'
-                        }
-                    }
-                }
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HydroAlt Consulting | Expert Indépendant Alternateurs Hydroélectriques">
+    <meta name="twitter:description" content="Suivi de fabrication, contrôle qualité et essais électriques d'alternateurs hydroélectriques pour vos projets mondiaux.">
+    <meta name="twitter:image" content="https://hydroalt-consulting.com/og-image.png">
+
+    <!-- Données structurées Schema.org (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "HydroAlt Consulting",
+        "url": "https://hydroalt-consulting.com/",
+        "image": "https://hydroalt-consulting.com/og-image.png",
+        "email": "contact@hydroalt-consulting.com",
+        "description": "Expertise technique indépendante en revue documentaire, suivi de fabrication en usine, contrôle qualité, inspections visuelles et supervision d'essais électriques BT/HT d'alternateurs hydroélectriques.",
+        "founder": {
+            "@type": "Person",
+            "name": "Raphaël Déglise-Favre",
+            "jobTitle": "Expert Indépendant Alternateurs Hydroélectriques"
+        },
+        "areaServed": "Worldwide",
+        "availableLanguage": ["French", "English"],
+        "serviceType": [
+            "Revue documentaire alternateurs hydroélectriques",
+            "Suivi de fabrication en usine (stators et rotors)",
+            "Inspection visuelle et métrologie",
+            "Supervision essais électriques basse et haute tension",
+            "Audit de fournisseurs et suivi des non-conformités"
+        ]
+    }
+    </script>
+
+    <style>
+        /* =====================================================================
+           Design System & Variables (Zéro dépendance externe, conforme WCAG AA)
+           ===================================================================== */
+        :root {
+            --brand-blue: #0B2545;
+            --brand-blue-deep: #071A33;
+            --brand-accent: #134074;
+            --brand-cyan: #00A8E8;
+            --brand-cyan-hover: #29BDF5;
+            --brand-cyan-ink: #0369A1;
+            --brand-cyan-soft: #E0F2FE;
+            --brand-gold: #D4AF37;
+            --brand-light: #EEF4F8;
+
+            --bg-page: #F8FAFC;
+            --bg-surface: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #475569;
+            --text-subtle: #526071;
+            --border-color: #E2E8F0;
+            --border-strong: #CBD5E1;
+
+            --radius-sm: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --shadow-sm: 0 1px 3px rgba(11, 37, 69, 0.06), 0 1px 2px rgba(11, 37, 69, 0.04);
+            --shadow-md: 0 10px 25px -5px rgba(11, 37, 69, 0.08), 0 4px 10px -4px rgba(11, 37, 69, 0.05);
+            --shadow-lg: 0 16px 32px -8px rgba(11, 37, 69, 0.22);
+
+            --container-max: 78rem;
+            --header-height: 4.75rem;
+            --transition: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
             }
         }
-    </script>
+
+        body {
+            margin: 0;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, p, ul, ol {
+            margin-top: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--brand-cyan);
+            outline-offset: 2px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 1rem;
+            z-index: 1000;
+            background: var(--brand-cyan);
+            color: var(--brand-blue-deep);
+            font-weight: 700;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-md);
+        }
+
+        .skip-link:focus {
+            top: 0.75rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin-inline: auto;
+            padding-inline: 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding-inline: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                padding-inline: 2rem;
+            }
+        }
+
+        section[id] {
+            scroll-margin-top: calc(var(--header-height) + 0.5rem);
+        }
+
+        .section {
+            padding-block: 4.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .section {
+                padding-block: 5.5rem;
+            }
+        }
+
+        .section-white {
+            background-color: var(--bg-surface);
+        }
+
+        .section-gray {
+            background-color: var(--bg-page);
+        }
+
+        .section-light {
+            background-color: var(--brand-light);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 44rem;
+            margin-inline: auto;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            font-weight: 800;
+            color: var(--brand-blue);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.025rem;
+            margin-bottom: 0;
+        }
+
+        /* =====================================================================
+           Header & Navigation (Desktop + Mobile Menu)
+           ===================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: rgba(11, 37, 69, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #FFFFFF;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 16px rgba(7, 26, 51, 0.16);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: var(--header-height);
+            gap: 1rem;
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+            border-radius: var(--radius-sm);
+        }
+
+        .brand-logo-box {
+            background: #FFFFFF;
+            padding: 0.4rem;
+            border-radius: 0.55rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition);
+        }
+
+        .brand-link:hover .brand-logo-box {
+            transform: scale(1.03);
+        }
+
+        .brand-logo-svg {
+            width: 2.25rem;
+            height: 2.25rem;
+            display: block;
+        }
+
+        .brand-name {
+            display: block;
+            font-size: 1.375rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            line-height: 1.05;
+            color: #FFFFFF;
+        }
+
+        .brand-sub {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #7DD3FC;
+            margin-top: 0.15rem;
+        }
+
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 1.75rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .desktop-nav a {
+            color: #E2E8F0;
+            padding-block: 0.35rem;
+            position: relative;
+            transition: color var(--transition);
+        }
+
+        .desktop-nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background: var(--brand-cyan);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform var(--transition);
+        }
+
+        .desktop-nav a:hover {
+            color: #FFFFFF;
+        }
+
+        .desktop-nav a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Segmented Language Switcher */
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            border-radius: var(--radius-sm);
+            padding: 0.15rem;
+        }
+
+        .lang-option {
+            background: transparent;
+            border: 0;
+            color: #CBD5E1;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.3rem 0.55rem;
+            border-radius: 0.35rem;
+            transition: background-color var(--transition), color var(--transition);
+            letter-spacing: 0.04em;
+        }
+
+        .lang-option:hover {
+            color: #FFFFFF;
+        }
+
+        .lang-option[aria-pressed="true"] {
+            background: var(--brand-cyan);
+            color: var(--brand-blue-deep);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--brand-cyan);
+            color: var(--brand-blue-deep);
+            padding: 0.75rem 1.35rem;
+            box-shadow: 0 6px 18px rgba(0, 168, 232, 0.28);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-cyan-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-light {
+            background-color: rgba(255, 255, 255, 0.06);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.35);
+            padding: 0.75rem 1.35rem;
+        }
+
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-header-cta {
+            display: none;
+            font-size: 0.85rem;
+            padding: 0.55rem 1rem;
+        }
+
+        .mobile-menu-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-sm);
+            color: #FFFFFF;
+            transition: background-color var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .mobile-menu {
+            background: var(--brand-blue-deep);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 1.25rem 1.5rem;
+        }
+
+        .mobile-menu[hidden] {
+            display: none;
+        }
+
+        .mobile-nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .mobile-nav-list a {
+            display: block;
+            padding: 0.7rem 0.75rem;
+            border-radius: var(--radius-sm);
+            color: #E2E8F0;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        .mobile-nav-list a:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #7DD3FC;
+        }
+
+        @media (min-width: 640px) {
+            .btn-header-cta {
+                display: inline-flex;
+            }
+        }
+
+        @media (min-width: 960px) {
+            .desktop-nav {
+                display: flex;
+            }
+            .mobile-menu-btn,
+            .mobile-menu {
+                display: none !important;
+            }
+        }
+
+        /* =====================================================================
+           Hero Section
+           ===================================================================== */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--brand-blue-deep) 0%, var(--brand-blue) 52%, var(--brand-accent) 100%);
+            color: #FFFFFF;
+            padding-block: 4.5rem 5rem;
+        }
+
+        @media (min-width: 768px) {
+            .hero {
+                padding-block: 5.5rem 6.25rem;
+            }
+        }
+
+        /* Subtle stator/rotor geometric blueprint background */
+        .hero-bg-pattern {
+            position: absolute;
+            right: -6rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 38rem;
+            height: 38rem;
+            opacity: 0.09;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 48rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 168, 232, 0.16);
+            color: #7DD3FC;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.4rem 0.9rem;
+            border-radius: 9999px;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-badge-dot {
+            width: 0.45rem;
+            height: 0.45rem;
+            border-radius: 50%;
+            background: var(--brand-gold);
+            flex-shrink: 0;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4.5vw, 3.15rem);
+            font-weight: 800;
+            line-height: 1.14;
+            letter-spacing: -0.025em;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 1.5vw, 1.125rem);
+            color: #DCE7F3;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            max-width: 44rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .hero-pillars {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.75rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 0.875rem;
+            color: #CBD5E1;
+        }
+
+        .hero-pillar {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .hero-pillar svg {
+            width: 1rem;
+            height: 1rem;
+            color: #38BDF8;
+            flex-shrink: 0;
+        }
+
+        /* =====================================================================
+           Key Metrics Bar
+           ===================================================================== */
+        .stats-bar {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            padding-block: 2.25rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        .stat-item {
+            padding-inline: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .stat-item:not(:last-child) {
+                border-right: 1px solid var(--border-color);
+            }
+        }
+
+        .stat-value {
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            font-weight: 800;
+            color: var(--brand-blue);
+            line-height: 1.15;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--text-subtle);
+            margin-bottom: 0;
+        }
+
+        /* =====================================================================
+           About Section
+           ===================================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        @media (min-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1.15fr 0.85fr;
+                gap: 3.5rem;
+                align-items: center;
+            }
+        }
+
+        .about-text {
+            color: var(--text-muted);
+            margin-bottom: 1.1rem;
+            line-height: 1.72;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.94rem;
+            color: var(--text-main);
+        }
+
+        .feature-icon {
+            width: 1.2rem;
+            height: 1.2rem;
+            color: var(--brand-cyan-ink);
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+
+        .domain-panel {
+            background: var(--brand-light);
+            border: 1px solid #D3E4F0;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+        }
+
+        .domain-panel-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--brand-blue);
+            margin-bottom: 1.25rem;
+        }
+
+        .domain-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .domain-card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(19, 64, 116, 0.08);
+            border-left: 4px solid var(--brand-cyan);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .domain-card-title {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--brand-accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .domain-card-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* =====================================================================
+           Services & Process Section
+           ===================================================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.75rem;
+            }
+        }
+
+        .service-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: #BAE6FD;
+        }
+
+        .service-icon-wrap {
+            width: 3rem;
+            height: 3rem;
+            border-radius: var(--radius-sm);
+            background: var(--brand-cyan-soft);
+            color: var(--brand-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.15rem;
+        }
+
+        .service-icon-wrap svg {
+            width: 1.45rem;
+            height: 1.45rem;
+        }
+
+        .service-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+            margin-bottom: 0.6rem;
+        }
+
+        .service-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-bottom: 0;
+        }
+
+        /* Lifecycle Process Strip */
+        .process-box {
+            margin-top: 2.5rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .process-heading {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--brand-cyan-ink);
+            margin-bottom: 1.25rem;
+            text-align: center;
+        }
+
+        .process-steps {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .process-steps {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .process-step {
+            position: relative;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            background: var(--bg-page);
+            border: 1px solid var(--border-color);
+        }
+
+        .process-num {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--brand-blue);
+            background: var(--brand-cyan-soft);
+            padding: 0.15rem 0.5rem;
+            border-radius: 9999px;
+            margin-bottom: 0.5rem;
+        }
+
+        .process-step-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+            margin-bottom: 0.3rem;
+        }
+
+        .process-step-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        /* =====================================================================
+           Projects Section (Centered Balanced Flex Grid)
+           ===================================================================== */
+        .projects-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.65rem;
+            box-shadow: var(--shadow-sm);
+            transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+        }
+
+        @media (min-width: 768px) {
+            .project-card {
+                width: calc((100% - 1.5rem) / 2);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .project-card {
+                width: calc((100% - 3rem) / 3);
+            }
+        }
+
+        .project-card:hover {
+            border-color: var(--brand-cyan);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .project-tag {
+            align-self: flex-start;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--brand-cyan-ink);
+            background: var(--brand-cyan-soft);
+            padding: 0.25rem 0.65rem;
+            border-radius: 0.35rem;
+            letter-spacing: 0.02em;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+            margin-top: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-desc {
+            font-size: 0.91rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+            flex-grow: 1;
+        }
+
+        .project-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-top: 0.95rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            color: var(--text-subtle);
+        }
+
+        .project-highlight {
+            font-weight: 700;
+            color: var(--brand-blue);
+            white-space: nowrap;
+        }
+
+        /* =====================================================================
+           Manufacturers Section (Bug-free Filters + Centered Grid)
+           ===================================================================== */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .mfg-btn {
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+            padding: 0.55rem 1.05rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .mfg-btn:hover {
+            background-color: #E2E8F0;
+            border-color: #94A3B8;
+        }
+
+        .mfg-btn.is-active,
+        .mfg-btn.is-active:hover {
+            background-color: var(--brand-blue);
+            color: #FFFFFF;
+            border-color: var(--brand-blue);
+            box-shadow: 0 4px 12px rgba(11, 37, 69, 0.22);
+        }
+
+        .mfg-count {
+            text-align: center;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-subtle);
+            margin-bottom: 1.75rem;
+        }
+
+        .mfg-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.1rem;
+        }
+
+        .mfg-card {
+            width: 100%;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 1.2rem 1.25rem;
+            box-shadow: var(--shadow-sm);
+            transition: border-color var(--transition), transform var(--transition);
+        }
+
+        @media (min-width: 640px) {
+            .mfg-card {
+                width: calc((100% - 1.1rem) / 2);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .mfg-card {
+                width: calc((100% - 2.2rem) / 3);
+            }
+        }
+
+        .mfg-card:hover {
+            border-color: var(--brand-cyan);
+            transform: translateY(-2px);
+        }
+
+        .mfg-card[hidden] {
+            display: none;
+        }
+
+        .mfg-loc {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-subtle);
+            margin-bottom: 0.3rem;
+        }
+
+        .mfg-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+            margin-bottom: 0.35rem;
+        }
+
+        .mfg-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        /* =====================================================================
+           Contact Form Section (AJAX + Accessible + GDPR)
+           ===================================================================== */
+        .contact-wrap {
+            max-width: 52rem;
+            margin-inline: auto;
+        }
+
+        .contact-form {
+            background: var(--bg-page);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (min-width: 640px) {
+            .contact-form {
+                padding: 2.25rem;
+            }
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group-full {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-main);
+            margin-bottom: 0.45rem;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            padding: 0.7rem 0.95rem;
+            font-size: 0.95rem;
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .form-control::placeholder {
+            color: #64748B;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--brand-cyan-ink);
+            box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.22);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 7.5rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--brand-blue);
+            color: #FFFFFF;
+            padding: 0.95rem 1.5rem;
+            font-size: 1rem;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background: var(--brand-accent);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .form-status {
+            margin-top: 1.15rem;
+            padding: 0.95rem 1.1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .form-status[hidden] {
+            display: none;
+        }
+
+        .form-status-success {
+            background: #ECFDF5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
+
+        .form-status-error {
+            background: #FEF2F2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
+        }
+
+        .form-gdpr {
+            margin-top: 1rem;
+            margin-bottom: 0;
+            font-size: 0.8rem;
+            color: var(--text-subtle);
+            line-height: 1.55;
+        }
+
+        .link-inline {
+            color: var(--brand-cyan-ink);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            background: none;
+            border: 0;
+            padding: 0;
+        }
+
+        .link-inline:hover {
+            color: var(--brand-blue);
+        }
+
+        /* =====================================================================
+           Footer
+           ===================================================================== */
+        .site-footer {
+            background: var(--brand-blue);
+            color: #E2E8F0;
+            border-top: 1px solid var(--brand-accent);
+            padding-block: 3.5rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1.3fr 1fr 0.85fr;
+                gap: 2.5rem;
+            }
+        }
+
+        .footer-brand {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 0.85rem;
+        }
+
+        .footer-desc {
+            font-size: 0.86rem;
+            color: #CBD5E1;
+            line-height: 1.65;
+            margin-bottom: 0;
+        }
+
+        .footer-heading {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: #7DD3FC;
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact-line {
+            font-size: 0.88rem;
+            color: #E2E8F0;
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-mail-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 0.88rem;
+            margin-top: 0.45rem;
+            transition: color var(--transition);
+        }
+
+        .footer-mail-link svg {
+            width: 1rem;
+            height: 1rem;
+            color: #38BDF8;
+            flex-shrink: 0;
+        }
+
+        .footer-mail-link:hover {
+            color: #7DD3FC;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            font-size: 0.88rem;
+        }
+
+        .footer-nav a,
+        .footer-nav button {
+            color: #E2E8F0;
+            background: none;
+            border: 0;
+            padding: 0;
+            text-align: left;
+            transition: color var(--transition);
+        }
+
+        .footer-nav a:hover,
+        .footer-nav button:hover {
+            color: #7DD3FC;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-bottom {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-size: 0.8rem;
+            color: #CBD5E1;
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .footer-bottom {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+
+        .footer-legal-btn {
+            background: none;
+            border: 0;
+            padding: 0;
+            color: #7DD3FC;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-legal-btn:hover {
+            color: #FFFFFF;
+        }
+
+        /* =====================================================================
+           Legal & Privacy Modal (<dialog>)
+           ===================================================================== */
+        .legal-dialog {
+            width: min(92vw, 44rem);
+            max-height: 85vh;
+            border: 0;
+            border-radius: var(--radius-lg);
+            padding: 0;
+            box-shadow: 0 24px 50px rgba(7, 26, 51, 0.35);
+            color: var(--text-main);
+            background: var(--bg-surface);
+        }
+
+        .legal-dialog::backdrop {
+            background: rgba(7, 26, 51, 0.65);
+            backdrop-filter: blur(4px);
+        }
+
+        .legal-dialog-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.25rem 1.5rem;
+            background: var(--brand-blue);
+            color: #FFFFFF;
+            position: sticky;
+            top: 0;
+        }
+
+        .legal-dialog-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .legal-close-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: #FFFFFF;
+            border: 0;
+            width: 2.1rem;
+            height: 2.1rem;
+            border-radius: var(--radius-sm);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .legal-close-btn:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .legal-dialog-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: var(--text-muted);
+        }
+
+        .legal-dialog-body h3 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+            margin-top: 1.25rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .legal-dialog-body h3:first-child {
+            margin-top: 0;
+        }
+    </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans">
+<body id="top">
+
+    <a href="#main-content" class="skip-link" data-i18n="skipLink">Aller au contenu principal</a>
 
     <!-- Header / Navigation -->
-    <header class="sticky top-0 z-50 bg-brand-blue text-white shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
-            <div class="flex items-center space-x-3">
-                <!-- Logo Vectoriel HA -->
-                <div class="bg-white p-2 rounded-lg shadow-sm">
-                    <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand-link" aria-label="HydroAlt Consulting — Retour en haut" data-i18n-aria="brandAria">
+                <span class="brand-logo-box">
+                    <svg class="brand-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M 22 20 L 22 80 M 22 50 L 52 50 C 65 50 78 30 78 20 C 78 50 52 65 78 80" stroke="#0B2545" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M 22 52 C 35 42 45 42 55 52 C 65 62 75 62 85 52" stroke="#00A8E8" stroke-width="5" fill="none"/>
                         <path d="M 78 18 C 78 18 84 26 84 30 C 84 33 81 36 78 36 C 75 36 72 33 72 30 C 72 26 78 18 78 18 Z" fill="#00A8E8"/>
                         <path d="M 50 44 L 46 52 L 51 52 L 47 60" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                     </svg>
-                </div>
-                <div>
-                    <span class="text-2xl font-bold tracking-wider block leading-none">HydroAlt</span>
-                    <span class="text-xs text-brand-cyan tracking-widest uppercase font-semibold">Consulting</span>
-                </div>
-            </div>
+                </span>
+                <span>
+                    <span class="brand-name">HydroAlt</span>
+                    <span class="brand-sub">Consulting</span>
+                </span>
+            </a>
 
-            <nav class="hidden md:flex space-x-8 text-sm font-medium">
-                <a href="#about" class="hover:text-brand-cyan transition" id="nav-about">À propos</a>
-                <a href="#services" class="hover:text-brand-cyan transition" id="nav-services">Expertise</a>
-                <a href="#projects" class="hover:text-brand-cyan transition" id="nav-projects">Projets & Clients</a>
-                <a href="#manufacturers" class="hover:text-brand-cyan transition" id="nav-mfg">Constructeurs Audités</a>
-                <a href="#contact" class="hover:text-brand-cyan transition" id="nav-contact">Contact</a>
+            <nav class="desktop-nav" aria-label="Navigation principale" data-i18n-aria="mainNavAria">
+                <a href="#about" data-i18n="navAbout">À propos</a>
+                <a href="#services" data-i18n="navServices">Expertise</a>
+                <a href="#projects" data-i18n="navProjects">Projets &amp; Clients</a>
+                <a href="#manufacturers" data-i18n="navMfg">Constructeurs Audités</a>
+                <a href="#contact" data-i18n="navContact">Contact</a>
             </nav>
 
-            <div class="flex items-center space-x-4">
-                <button onclick="toggleLanguage()" id="lang-btn" class="bg-brand-accent hover:bg-brand-cyan hover:text-brand-blue text-white text-xs font-bold py-1.5 px-3 rounded border border-brand-cyan transition">
-                    English / Français
+            <div class="header-actions">
+                <div class="lang-switch" role="group" aria-label="Choix de la langue" data-i18n-aria="langGroupAria">
+                    <button type="button" class="lang-option" id="btn-lang-fr" aria-pressed="true" onclick="setLanguage('fr')">FR</button>
+                    <button type="button" class="lang-option" id="btn-lang-en" aria-pressed="false" onclick="setLanguage('en')">EN</button>
+                </div>
+
+                <a href="#contact" class="btn btn-primary btn-header-cta" data-i18n="btnQuote">Demander une expertise</a>
+
+                <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu" data-i18n-aria="menuOpenAria">
+                    <svg id="icon-menu-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <svg id="icon-menu-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" hidden>
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                 </button>
-                <a href="#contact" class="bg-brand-cyan hover:bg-sky-400 text-brand-blue font-bold px-4 py-2 rounded-lg shadow transition text-sm hidden sm:inline-block" id="btn-quote">
-                    Demander une expertise
-                </a>
             </div>
         </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <nav id="mobile-menu" class="mobile-menu" aria-label="Navigation mobile" data-i18n-aria="mobileNavAria" hidden>
+            <ul class="mobile-nav-list">
+                <li><a href="#about" class="mobile-nav-link" data-i18n="navAbout">À propos</a></li>
+                <li><a href="#services" class="mobile-nav-link" data-i18n="navServices">Expertise</a></li>
+                <li><a href="#projects" class="mobile-nav-link" data-i18n="navProjects">Projets &amp; Clients</a></li>
+                <li><a href="#manufacturers" class="mobile-nav-link" data-i18n="navMfg">Constructeurs Audités</a></li>
+                <li><a href="#contact" class="mobile-nav-link" data-i18n="navContact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="btn btn-primary mobile-nav-link" style="width: 100%;" data-i18n="btnQuote">Demander une expertise</a>
+        </nav>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative bg-gradient-to-r from-brand-blue to-brand-accent text-white py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="max-w-3xl">
-                <span class="inline-block bg-brand-cyan/20 text-brand-cyan text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4 border border-brand-cyan/40" id="hero-badge">
-                    Raphaël Déglise-Favre — Expert Indépendant
-                </span>
-                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-6 leading-tight" id="hero-title">
-                    Suivi de Fabrication & Contrôle Qualité des Alternateurs Hydroélectriques
-                </h1>
-                <p class="text-lg text-gray-200 mb-8" id="hero-subtitle">
-                    Revue documentaire en amont de la fabrication, suivi de fabrication en usine sur les composants du Stator (bobinage et circuit magnétique) et du Rotor (bobines et masse polaire), suivi des essais électriques sur ces composants en cours de fabrication, suivi des non-conformités jusqu’à la réception de l’alternateur sur site pour tous vos projets hydroélectriques.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#contact" class="bg-brand-cyan hover:bg-sky-400 text-brand-blue font-bold px-6 py-3 rounded-lg shadow-lg transition" id="hero-cta-1">
-                        Organiser une inspection usine
-                    </a>
-                    <a href="#projects" class="bg-transparent hover:bg-white/10 text-white font-semibold px-6 py-3 rounded-lg border border-white/30 transition" id="hero-cta-2">
-                        Consulter les références
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <!-- Motif géométrique technique (stator / rotor) -->
+            <svg class="hero-bg-pattern" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="200" cy="200" r="180" stroke="#7DD3FC" stroke-width="1.5" stroke-dasharray="8 8"/>
+                <circle cx="200" cy="200" r="145" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="200" cy="200" r="110" stroke="#7DD3FC" stroke-width="1.5"/>
+                <circle cx="200" cy="200" r="70" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 6"/>
+                <line x1="200" y1="10" x2="200" y2="390" stroke="#FFFFFF" stroke-width="1"/>
+                <line x1="10" y1="200" x2="390" y2="200" stroke="#FFFFFF" stroke-width="1"/>
+                <line x1="65" y1="65" x2="335" y2="335" stroke="#FFFFFF" stroke-width="0.8"/>
+                <line x1="335" y1="65" x2="65" y2="335" stroke="#FFFFFF" stroke-width="0.8"/>
+            </svg>
 
-    <!-- Key Metrics / Stats -->
-    <section class="bg-white py-10 shadow-sm border-b">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div>
-                <p class="text-3xl font-extrabold text-brand-blue" id="stat-val-1">Global</p>
-                <p class="text-xs text-gray-500 uppercase tracking-wider mt-1" id="stat-1">Tous Projets</p>
-            </div>
-            <div>
-                <p class="text-3xl font-extrabold text-brand-blue" id="stat-val-2">15+ Usines</p>
-                <p class="text-xs text-gray-500 uppercase tracking-wider mt-1" id="stat-2">Usines Auditées</p>
-            </div>
-            <div>
-                <p class="text-3xl font-extrabold text-brand-blue" id="stat-val-3">Monde</p>
-                <p class="text-xs text-gray-500 uppercase tracking-wider mt-1" id="stat-3">Interventions Globales</p>
-            </div>
-            <div>
-                <p class="text-3xl font-extrabold text-brand-blue" id="stat-val-4">100%</p>
-                <p class="text-xs text-gray-500 uppercase tracking-wider mt-1" id="stat-4">Spécialisé Hydroélectricité</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h2 class="text-3xl font-bold text-brand-blue mb-4" id="about-title">L'Expertise HydroAlt Consulting</h2>
-                    <p class="text-gray-600 mb-4 leading-relaxed" id="about-p1">
-                        Fort d'une expérience pointue auprès des plus grands donneurs d'ordre (EDF, Rio Tinto, Hydro-Québec, …) et équipementiers hydroélectriques mondiaux (Andritz, GE, Donako, Jone Orti, …), HydroAlt Consulting propose une surveillance technique rigoureuse lors des phases critiques de fabrication et de recette des alternateurs.
+            <div class="container">
+                <div class="hero-content">
+                    <span class="hero-badge">
+                        <span class="hero-badge-dot" aria-hidden="true"></span>
+                        <span data-i18n="heroBadge">Raphaël Déglise-Favre — Expert Indépendant</span>
+                    </span>
+                    <h1 class="hero-title" data-i18n="heroTitle">
+                        Suivi de Fabrication &amp; Contrôle Qualité des Alternateurs Hydroélectriques
+                    </h1>
+                    <p class="hero-subtitle" data-i18n="heroSub">
+                        De la revue documentaire en amont jusqu'à la réception sur site, j'accompagne vos projets hydroélectriques en usine : contrôle qualité du stator (bobinage et circuit magnétique) et du rotor (bobines et masses polaires), supervision des essais électriques en cours de fabrication et traitement rigoureux des non-conformités.
                     </p>
-                    <p class="text-gray-600 mb-6 leading-relaxed" id="about-p2">
-                        De la découpe des tôles magnétiques et de la fabrication du bobinage (barres Roebel ou bobinage à spires) jusqu'aux essais électriques complets en plate-forme d'essai, nous garantissons la conformité absolue aux normes internationales (IEC, IEEE) et à vos cahiers des charges.
-                    </p>
-                    <div class="space-y-3">
-                        <div class="flex items-start space-x-3">
-                            <i class="fa-solid fa-circle-check text-brand-cyan mt-1"></i>
-                            <span class="text-sm text-gray-700" id="feat-1">Inspection visuelle et contrôle dimensionnel rigoureux des stators et rotors.</span>
-                        </div>
-                        <div class="flex items-start space-x-3">
-                            <i class="fa-solid fa-circle-check text-brand-cyan mt-1"></i>
-                            <span class="text-sm text-gray-700" id="feat-2">Supervision des essais haute et basse tension (résistance d'isolement, impédance, décharges partielles, onde de choc, tangente Delta, …).</span>
-                        </div>
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary" data-i18n="heroCta1">Organiser une inspection usine</a>
+                        <a href="#projects" class="btn btn-outline-light" data-i18n="heroCta2">Consulter les références</a>
+                    </div>
+                    <div class="hero-pillars">
+                        <span class="hero-pillar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span data-i18n="pillar1">Normes IEC &amp; IEEE</span>
+                        </span>
+                        <span class="hero-pillar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span data-i18n="pillar2">Stator, Rotor &amp; Essais BT/HT</span>
+                        </span>
+                        <span class="hero-pillar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span data-i18n="pillar3">Indépendant — Interventions mondiales</span>
+                        </span>
                     </div>
                 </div>
-                <div class="bg-brand-light p-8 rounded-2xl border border-sky-100">
-                    <h3 class="text-xl font-bold text-brand-blue mb-4" id="dom-title">Domaines d'Intervention Industrielle</h3>
-                    <ul class="space-y-4 text-sm text-gray-700">
-                        <li class="p-3 bg-white rounded-lg shadow-sm">
-                            <strong class="text-brand-accent block" id="dom-1-t">Projets Hydroélectriques</strong>
-                            <span id="dom-1-d">Station de Transfert d’Energie par Pompage (STEP)</span>
+            </div>
+        </section>
+
+        <!-- Key Metrics / Stats -->
+        <section class="stats-bar" aria-label="Chiffres clés" data-i18n-aria="statsAria">
+            <div class="container stats-grid">
+                <div class="stat-item">
+                    <p class="stat-value">IEC / IEEE</p>
+                    <p class="stat-label" data-i18n="stat1">Conformité Normative</p>
+                </div>
+                <div class="stat-item">
+                    <p class="stat-value" data-i18n="statVal2">15+ Usines</p>
+                    <p class="stat-label" data-i18n="stat2">Sites Audités</p>
+                </div>
+                <div class="stat-item">
+                    <p class="stat-value" data-i18n="statVal3">4 Continents</p>
+                    <p class="stat-label" data-i18n="stat3">Interventions Mondiales</p>
+                </div>
+                <div class="stat-item">
+                    <p class="stat-value">100%</p>
+                    <p class="stat-label" data-i18n="stat4">Spécialisé Hydroélectricité</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section section-white">
+            <div class="container about-grid">
+                <div>
+                    <h2 class="section-title" data-i18n="aboutTitle">L'Expertise HydroAlt Consulting</h2>
+                    <p class="about-text" data-i18n="aboutP1">
+                        Fort d'une expérience pointue auprès des plus grands donneurs d'ordre (EDF, Rio Tinto, Hydro-Québec, …) et équipementiers hydroélectriques mondiaux (Andritz, GE, Donako, Jone Orti, …), HydroAlt Consulting propose une surveillance technique rigoureuse lors des phases critiques de fabrication et de recette des alternateurs.
+                    </p>
+                    <p class="about-text" data-i18n="aboutP2">
+                        De la découpe des tôles magnétiques et de la fabrication du bobinage (barres Roebel ou bobinage à spires) jusqu'aux essais électriques complets en plate-forme d'essai, nous garantissons la conformité absolue aux normes internationales (IEC, IEEE) et à vos cahiers des charges.
+                    </p>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                            <span data-i18n="feat1">Inspection visuelle et contrôle dimensionnel rigoureux des stators et rotors.</span>
                         </li>
-                        <li class="p-3 bg-white rounded-lg shadow-sm">
-                            <strong class="text-brand-accent block" id="dom-2-t">Audit de Fabrication en Usine</strong>
-                            <span id="dom-2-d">Vérification des processus de fabrication, qualification des fournisseurs et sous-traitants.</span>
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                            <span data-i18n="feat2">Supervision des essais haute et basse tension (résistance d'isolement, impédance, décharges partielles, onde de choc, tangente Delta, …).</span>
                         </li>
-                        <li class="p-3 bg-white rounded-lg shadow-sm">
-                            <strong class="text-brand-accent block" id="dom-3-t">Inspections Visuelles & Protocoles d'Essais</strong>
-                            <span id="dom-3-d">Suivi des contrôles visuels de réception, supervision des essais basse et haute tension.</span>
+                        <li class="feature-item">
+                            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                            <span data-i18n="feat3">Revue documentaire amont et suivi complet des fiches de non-conformité jusqu'à la réception site.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="domain-panel">
+                    <h3 class="domain-panel-title" data-i18n="domTitle">Domaines d'Intervention Industrielle</h3>
+                    <ul class="domain-list">
+                        <li class="domain-card">
+                            <strong class="domain-card-title" data-i18n="dom1T">Projets Hydroélectriques</strong>
+                            <span class="domain-card-desc" data-i18n="dom1D">Stations de Transfert d'Énergie par Pompage (STEP) et centrales hydroélectriques de toutes puissances.</span>
+                        </li>
+                        <li class="domain-card">
+                            <strong class="domain-card-title" data-i18n="dom2T">Audit de Fabrication en Usine</strong>
+                            <span class="domain-card-desc" data-i18n="dom2D">Vérification des processus de fabrication, qualification des fournisseurs et sous-traitants.</span>
+                        </li>
+                        <li class="domain-card">
+                            <strong class="domain-card-title" data-i18n="dom3T">Inspections Visuelles &amp; Protocoles d'Essais</strong>
+                            <span class="domain-card-desc" data-i18n="dom3D">Suivi des contrôles visuels de réception, supervision des essais basse et haute tension.</span>
                         </li>
                     </ul>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Services Section -->
-    <section id="services" class="py-16 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-3xl font-bold text-brand-blue" id="serv-title">Services d'Inspection & Protocoles d'Essais</h2>
-                <p class="text-gray-600 mt-2" id="serv-sub">Un accompagnement sur mesure intégrant l'inspection visuelle et la validation complète des essais électriques.</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Service 1: Inspection Visuelle -->
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-                    <div class="w-12 h-12 bg-sky-100 text-brand-blue rounded-lg flex items-center justify-center mb-4 text-xl">
-                        <i class="fa-solid fa-eye"></i>
-                    </div>
-                    <h3 class="font-bold text-lg text-brand-blue mb-2" id="s1-t">Inspection Visuelle & Métrologie</h3>
-                    <p class="text-sm text-gray-600" id="s1-d">Inspection visuelle, dimensionnelle et géométrique des tôles du circuit magnétique, des barres Roebel, des bobines à spires, des bobines polaires et des masses polaires.</p>
+        <!-- Services Section -->
+        <section id="services" class="section section-gray">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="servTitle">Services d'Inspection &amp; Protocoles d'Essais</h2>
+                    <p class="section-subtitle" data-i18n="servSub">Un accompagnement sur mesure intégrant l'inspection visuelle et la validation complète des essais électriques.</p>
                 </div>
 
-                <!-- Service 2: Essais BT -->
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-                    <div class="w-12 h-12 bg-sky-100 text-brand-blue rounded-lg flex items-center justify-center mb-4 text-xl">
-                        <i class="fa-solid fa-wave-square"></i>
-                    </div>
-                    <h3 class="font-bold text-lg text-brand-blue mb-2" id="s2-t">Essais Basse Tension (BT)</h3>
-                    <p class="text-sm text-gray-600" id="s2-d">Supervision des essais de résistance d'isolement, résistance ohmique des enroulements, magnétisation du circuit magnétique, impédance, …</p>
+                <div class="services-grid">
+                    <!-- Service 1: Inspection Visuelle -->
+                    <article class="service-card">
+                        <div class="service-icon-wrap" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <h3 class="service-title" data-i18n="s1T">Inspection Visuelle &amp; Métrologie</h3>
+                        <p class="service-desc" data-i18n="s1D">Inspection visuelle, dimensionnelle et géométrique des tôles du circuit magnétique, des barres Roebel, des bobines à spires, des bobines polaires et des masses polaires.</p>
+                    </article>
+
+                    <!-- Service 2: Essais BT -->
+                    <article class="service-card">
+                        <div class="service-icon-wrap" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 6 12 8 5 12 19 16 8 18 12 22 12"/></svg>
+                        </div>
+                        <h3 class="service-title" data-i18n="s2T">Essais Basse Tension (BT)</h3>
+                        <p class="service-desc" data-i18n="s2D">Supervision des essais de résistance d'isolement, résistance ohmique des enroulements, magnétisation du circuit magnétique, impédance, …</p>
+                    </article>
+
+                    <!-- Service 3: Essais HT -->
+                    <article class="service-card">
+                        <div class="service-icon-wrap" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </div>
+                        <h3 class="service-title" data-i18n="s3T">Essais Haute Tension (HT)</h3>
+                        <p class="service-desc" data-i18n="s3D">Supervision des essais de tenue diélectrique, de mesure du facteur de dissipation (Tan Delta), de mesures des décharges partielles, des essais onde de choc sur les bobines du stator ainsi que les bobines polaires. Contrôle de l'effet Corona à la caméra UV.</p>
+                    </article>
                 </div>
 
-                <!-- Service 3: Essais HT -->
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-                    <div class="w-12 h-12 bg-sky-100 text-brand-blue rounded-lg flex items-center justify-center mb-4 text-xl">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
-                    <h3 class="font-bold text-lg text-brand-blue mb-2" id="s3-t">Essais Haute Tension (HT)</h3>
-                    <p class="text-sm text-gray-600" id="s3-d">Supervision des essais de tenue diélectrique, de mesure du facteur de dissipation (Tan Delta), de mesures des décharges partielles, des essais onde de choc sur les bobines du stator ainsi que les bobines polaires. Contrôle de l’effet Corona à la caméra UV.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-3xl font-bold text-brand-blue" id="proj-title">Projets Récents & Références</h2>
-                <p class="text-gray-600 mt-2" id="proj-sub">Découvrez quelques interventions emblématiques réalisées sur des alternateurs hydroélectriques d'envergure.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Project 1: FengNing -->
-                <div class="border rounded-xl p-6 bg-white shadow-sm hover:border-brand-cyan transition">
-                    <span class="text-xs font-bold text-brand-cyan bg-sky-50 px-2.5 py-1 rounded" id="p1-tag">Chine / STEP</span>
-                    <h3 class="font-bold text-xl text-brand-blue mt-3">STEP Fengning</h3>
-                    <p class="text-sm text-gray-600 mt-2" id="p1-desc">Suivi de fabrication d'alternateurs pour la plus grande centrale de pompage-turbinage du monde (3 600 MW).</p>
-                    <div class="mt-4 pt-4 border-t text-xs text-gray-500 flex justify-between">
-                        <span id="p1-tech">Technologie: STEP / Vitesse Variable</span>
-                        <span class="font-semibold text-brand-blue">300 MW / Unité</span>
-                    </div>
-                </div>
-
-                <!-- Project 2: Snowy Hydro -->
-                <div class="border rounded-xl p-6 bg-white shadow-sm hover:border-brand-cyan transition">
-                    <span class="text-xs font-bold text-brand-cyan bg-sky-50 px-2.5 py-1 rounded" id="p2-tag">Australie</span>
-                    <h3 class="font-bold text-xl text-brand-blue mt-3">Snowy Hydro</h3>
-                    <p class="text-sm text-gray-600 mt-2" id="p2-desc">Suivi de la fabrication de 120 pôles rotor répartis sur 10 unités hydroélectriques majeures.</p>
-                    <div class="mt-4 pt-4 border-t text-xs text-gray-500 flex justify-between">
-                        <span id="p2-tech">Composants: 120 Pôles Rotor</span>
-                        <span class="font-semibold text-brand-blue" id="p2-unit">10 Unités</span>
-                    </div>
-                </div>
-
-                <!-- Project 3: Hatta -->
-                <div class="border rounded-xl p-6 bg-white shadow-sm hover:border-brand-cyan transition">
-                    <span class="text-xs font-bold text-brand-cyan bg-sky-50 px-2.5 py-1 rounded" id="p3-tag">Émirats Arabes Unis</span>
-                    <h3 class="font-bold text-xl text-brand-blue mt-3">STEP Hatta (250 MW)</h3>
-                    <p class="text-sm text-gray-600 mt-2" id="p3-desc">Suivi de fabrication des alternateurs en usine pour la première centrale de pompage-turbinage de la région du Golfe.</p>
-                    <div class="mt-4 pt-4 border-t text-xs text-gray-500 flex justify-between">
-                        <span id="p3-tech">Technologie: Vitesse Variable</span>
-                        <span class="font-semibold text-brand-blue">250 MW</span>
-                    </div>
-                </div>
-
-                <!-- Project 4: EDF -->
-                <div class="border rounded-xl p-6 bg-white shadow-sm hover:border-brand-cyan transition">
-                    <span class="text-xs font-bold text-brand-cyan bg-sky-50 px-2.5 py-1 rounded" id="p4-tag">France / EDF</span>
-                    <h3 class="font-bold text-xl text-brand-blue mt-3" id="p4-title">Parc Hydroélectrique EDF</h3>
-                    <p class="text-sm text-gray-600 mt-2" id="p4-desc">Suivi de fabrication de stators neufs et réhabilitation de grands alternateurs du parc français.</p>
-                    <div class="mt-4 pt-4 border-t text-xs text-gray-500 flex justify-between">
-                        <span id="p4-tech">Clients: EDF / Turbiniers</span>
-                        <span class="font-semibold text-brand-blue">Multi-sites</span>
-                    </div>
-                </div>
-
-                <!-- Project 5: Rio Tinto -->
-                <div class="border rounded-xl p-6 bg-white shadow-sm hover:border-brand-cyan transition">
-                    <span class="text-xs font-bold text-brand-cyan bg-sky-50 px-2.5 py-1 rounded" id="p5-tag">International</span>
-                    <h3 class="font-bold text-xl text-brand-blue mt-3">Rio Tinto Hydro</h3>
-                    <p class="text-sm text-gray-600 mt-2" id="p5-desc">Suivi de fabrication et réception des stators en usine pour des alternateurs alimentant les installations industrielles.</p>
-                    <div class="mt-4 pt-4 border-t text-xs text-gray-500 flex justify-between">
-                        <span id="p5-tech">Client: Rio Tinto</span>
-                        <span class="font-semibold text-brand-blue" id="p5-unit">Toutes Puissances</span>
-                    </div>
+                <!-- Process Lifecycle -->
+                <div class="process-box">
+                    <h3 class="process-heading" data-i18n="procTitle">Déroulement d'une Mission de Surveillance</h3>
+                    <ol class="process-steps">
+                        <li class="process-step">
+                            <span class="process-num">01</span>
+                            <h4 class="process-step-title" data-i18n="proc1T">Revue documentaire</h4>
+                            <p class="process-step-desc" data-i18n="proc1D">Analyse des plans d'inspection (ITP), procédures qualité et spécifications techniques avant lancement.</p>
+                        </li>
+                        <li class="process-step">
+                            <span class="process-num">02</span>
+                            <h4 class="process-step-title" data-i18n="proc2T">Suivi de fabrication</h4>
+                            <p class="process-step-desc" data-i18n="proc2D">Points d'arrêt et inspections visuelles/dimensionnelles sur composants stator et rotor en atelier.</p>
+                        </li>
+                        <li class="process-step">
+                            <span class="process-num">03</span>
+                            <h4 class="process-step-title" data-i18n="proc3T">Essais électriques</h4>
+                            <p class="process-step-desc" data-i18n="proc3D">Supervision des essais BT et HT sur composants et validation des procès-verbaux de recette.</p>
+                        </li>
+                        <li class="process-step">
+                            <span class="process-num">04</span>
+                            <h4 class="process-step-title" data-i18n="proc4T">Non-conformités &amp; Réception</h4>
+                            <p class="process-step-desc" data-i18n="proc4D">Suivi des actions correctives et clôture des écarts jusqu'à la réception de l'alternateur sur site.</p>
+                        </li>
+                    </ol>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Manufacturers Filter Section -->
-    <section id="manufacturers" class="py-16 bg-brand-light">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <h2 class="text-3xl font-bold text-brand-blue" id="mfg-title">Usines & Constructeurs Audités</h2>
-                <p class="text-gray-600 mt-2" id="mfg-sub">Filtrer les sites de fabrication d'alternateurs où nous sommes intervenus pour des audits et contrôles usine.</p>
+        <!-- Projects Section -->
+        <section id="projects" class="section section-white">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="projTitle">Projets Récents &amp; Références</h2>
+                    <p class="section-subtitle" data-i18n="projSub">Découvrez quelques interventions emblématiques réalisées sur des alternateurs hydroélectriques d'envergure.</p>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1: Fengning -->
+                    <article class="project-card">
+                        <span class="project-tag" data-i18n="p1Tag">Chine / STEP</span>
+                        <h3 class="project-title" data-i18n="p1Title">STEP Fengning</h3>
+                        <p class="project-desc" data-i18n="p1Desc">Suivi de fabrication d'alternateurs pour la plus grande centrale de pompage-turbinage du monde (3 600 MW).</p>
+                        <div class="project-meta">
+                            <span data-i18n="p1Tech">Technologie : STEP / Vitesse Variable</span>
+                            <span class="project-highlight" data-i18n="p1Unit">300 MW / Unité</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Snowy Hydro -->
+                    <article class="project-card">
+                        <span class="project-tag" data-i18n="p2Tag">Australie</span>
+                        <h3 class="project-title">Snowy Hydro</h3>
+                        <p class="project-desc" data-i18n="p2Desc">Suivi de la fabrication de 120 pôles rotor répartis sur 10 unités hydroélectriques majeures.</p>
+                        <div class="project-meta">
+                            <span data-i18n="p2Tech">Composants : 120 Pôles Rotor</span>
+                            <span class="project-highlight" data-i18n="p2Unit">10 Unités</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Hatta -->
+                    <article class="project-card">
+                        <span class="project-tag" data-i18n="p3Tag">Émirats Arabes Unis</span>
+                        <h3 class="project-title" data-i18n="p3Title">STEP Hatta (250 MW)</h3>
+                        <p class="project-desc" data-i18n="p3Desc">Suivi de fabrication des alternateurs en usine pour la première centrale de pompage-turbinage de la région du Golfe.</p>
+                        <div class="project-meta">
+                            <span data-i18n="p3Tech">Technologie : Vitesse Variable</span>
+                            <span class="project-highlight">250 MW</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: EDF -->
+                    <article class="project-card">
+                        <span class="project-tag" data-i18n="p4Tag">France / EDF</span>
+                        <h3 class="project-title" data-i18n="p4Title">Parc Hydroélectrique EDF</h3>
+                        <p class="project-desc" data-i18n="p4Desc">Suivi de fabrication de stators neufs et réhabilitation de grands alternateurs du parc français.</p>
+                        <div class="project-meta">
+                            <span data-i18n="p4Tech">Clients : EDF / Turbiniers</span>
+                            <span class="project-highlight" data-i18n="p4Unit">Multi-sites</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 5: Rio Tinto -->
+                    <article class="project-card">
+                        <span class="project-tag" data-i18n="p5Tag">International</span>
+                        <h3 class="project-title">Rio Tinto Hydro</h3>
+                        <p class="project-desc" data-i18n="p5Desc">Suivi de fabrication et réception des stators en usine pour des alternateurs alimentant les installations industrielles.</p>
+                        <div class="project-meta">
+                            <span data-i18n="p5Tech">Client : Rio Tinto</span>
+                            <span class="project-highlight" data-i18n="p5Unit">Toutes Puissances</span>
+                        </div>
+                    </article>
+                </div>
             </div>
+        </section>
 
-            <!-- Filter Buttons -->
-            <div class="flex justify-center flex-wrap gap-2 mb-8">
-                <button onclick="filterMfg('all')" class="mfg-btn active bg-brand-blue text-white px-4 py-2 rounded-lg text-sm font-semibold transition" data-filter="all" id="btn-mfg-all">Tous</button>
-                <button onclick="filterMfg('europe')" class="mfg-btn bg-white text-gray-700 hover:bg-gray-100 px-4 py-2 rounded-lg text-sm font-semibold transition" data-filter="europe" id="btn-mfg-eur">Europe</button>
-                <button onclick="filterMfg('asia')" class="mfg-btn bg-white text-gray-700 hover:bg-gray-100 px-4 py-2 rounded-lg text-sm font-semibold transition" data-filter="asia" id="btn-mfg-asia">Asie & Moyen-Orient</button>
-                <button onclick="filterMfg('americas')" class="mfg-btn bg-white text-gray-700 hover:bg-gray-100 px-4 py-2 rounded-lg text-sm font-semibold transition" data-filter="americas" id="btn-mfg-ame">Amériques</button>
+        <!-- Manufacturers Filter Section -->
+        <section id="manufacturers" class="section section-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="mfgTitle">Usines &amp; Constructeurs Audités</h2>
+                    <p class="section-subtitle" data-i18n="mfgSub">Sélection parmi plus de 15 usines et sites de fabrication d'alternateurs où nous sommes intervenus pour des audits et contrôles qualité.</p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="filter-bar" role="group" aria-label="Filtrer par région" data-i18n-aria="mfgFilterAria">
+                    <button type="button" onclick="filterMfg('all')" class="mfg-btn is-active" data-filter="all" aria-pressed="true" data-i18n="btnMfgAll">Tous</button>
+                    <button type="button" onclick="filterMfg('europe')" class="mfg-btn" data-filter="europe" aria-pressed="false" data-i18n="btnMfgEur">Europe</button>
+                    <button type="button" onclick="filterMfg('asia')" class="mfg-btn" data-filter="asia" aria-pressed="false" data-i18n="btnMfgAsia">Asie &amp; Moyen-Orient</button>
+                    <button type="button" onclick="filterMfg('americas')" class="mfg-btn" data-filter="americas" aria-pressed="false" data-i18n="btnMfgAme">Amériques</button>
+                </div>
+
+                <p class="mfg-count" id="mfg-count" aria-live="polite">7 sites affichés</p>
+
+                <!-- Grid -->
+                <div class="mfg-grid" id="mfg-grid">
+                    <article class="mfg-card" data-region="europe">
+                        <span class="mfg-loc" data-i18n="mfg1Loc">Europe — Autriche / Allemagne</span>
+                        <h3 class="mfg-name">Andritz Hydro</h3>
+                        <p class="mfg-desc" data-i18n="mfg1Desc">Suivi de fabrication stators et rotors.</p>
+                    </article>
+
+                    <article class="mfg-card" data-region="europe">
+                        <span class="mfg-loc" data-i18n="mfg2Loc">Europe — Croatie</span>
+                        <h3 class="mfg-name">Končar</h3>
+                        <p class="mfg-desc" data-i18n="mfg2Desc">Suivi de fabrication stators et rotors.</p>
+                    </article>
+
+                    <article class="mfg-card" data-region="europe">
+                        <span class="mfg-loc" data-i18n="mfg3Loc">Europe — Pologne</span>
+                        <h3 class="mfg-name">Donako Wroclaw</h3>
+                        <p class="mfg-desc" data-i18n="mfg3Desc">Suivi de fabrication des tôles du circuit magnétique.</p>
+                    </article>
+
+                    <article class="mfg-card" data-region="europe">
+                        <span class="mfg-loc" data-i18n="mfg4Loc">Europe — France</span>
+                        <h3 class="mfg-name">Jone Orti</h3>
+                        <p class="mfg-desc" data-i18n="mfg4Desc">Suivi de fabrication stators et rotors.</p>
+                    </article>
+
+                    <article class="mfg-card" data-region="europe">
+                        <span class="mfg-loc" data-i18n="mfg5Loc">Europe — France</span>
+                        <h3 class="mfg-name">TDV</h3>
+                        <p class="mfg-desc" data-i18n="mfg5Desc">Suivi du soudage laser des distanceurs sur les tôles de ventilation.</p>
+                    </article>
+
+                    <article class="mfg-card" data-region="asia">
+                        <span class="mfg-loc" data-i18n="mfg6Loc">Asie — Inde</span>
+                        <h3 class="mfg-name">Andritz Hydro Mandideep</h3>
+                        <p class="mfg-desc" data-i18n="mfg6Desc">Suivi de fabrication stators et rotors.</p>
+                    </article>
+
+                    <article class="mfg-card" data-region="americas">
+                        <span class="mfg-loc" data-i18n="mfg7Loc">Amériques — Brésil</span>
+                        <h3 class="mfg-name">GE Hydro Taubaté</h3>
+                        <p class="mfg-desc" data-i18n="mfg7Desc">Suivi de fabrication stators et rotors.</p>
+                    </article>
+                </div>
             </div>
+        </section>
 
-            <!-- Grid -->
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="mfg-grid">
-                <div class="mfg-card europe bg-white p-4 rounded-lg shadow-sm border border-gray-200">
-                    <span class="text-xs text-gray-400 uppercase font-bold" id="mfg-1-loc">Europe — Autriche / Allemagne</span>
-                    <h4 class="font-bold text-brand-blue text-lg">Andritz Hydro</h4>
-                    <p class="text-xs text-gray-600 mt-1" id="mfg-1-desc">Suivi de fabrication stators et rotors.</p>
+        <!-- Contact Section / Form -->
+        <section id="contact" class="section section-white">
+            <div class="container contact-wrap">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="formTitle">Demander une Intervention ou un Audit</h2>
+                    <p class="section-subtitle" data-i18n="formSub">Formulez votre besoin d'inspection en usine ou de contrôle qualité d'alternateurs.</p>
                 </div>
 
-                <div class="mfg-card europe bg-white p-4 rounded-lg shadow-sm border border-gray-200">
-                    <span class="text-xs text-gray-400 uppercase font-bold" id="mfg-2-loc">Europe — Croatie</span>
-                    <h4 class="font-bold text-brand-blue text-lg">Končar</h4>
-                    <p class="text-xs text-gray-600 mt-1" id="mfg-2-desc">Suivi de fabrication stators et rotors.</p>
-                </div>
+                <!-- Formulaire Formspree en AJAX avec fallback natif POST -->
+                <form id="inspection-form" action="https://formspree.io/f/mkjrobqv" method="POST" class="contact-form">
+                    <!-- Anti-spam honeypot Formspree -->
+                    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+                    <input type="hidden" name="_subject" id="form-subject" value="Nouvelle demande d'expertise — HydroAlt Consulting">
 
-                <div class="mfg-card europe bg-white p-4 rounded-lg shadow-sm border border-gray-200">
-                    <span class="text-xs text-gray-400 uppercase font-bold" id="mfg-3-loc">Europe — Pologne</span>
-                    <h4 class="font-bold text-brand-blue text-lg">Donako Wroclaw</h4>
-                    <p class="text-xs text-gray-600 mt-1" id="mfg-3-desc">Suivi de fabrication des tôles du circuit magnétique.</p>
-                </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="input-name" class="form-label" data-i18n="lblName">Nom complet *</label>
+                            <input type="text" id="input-name" name="name" required autocomplete="name" class="form-control" placeholder="Ing. Jean Dupont" data-i18n-placeholder="inputNamePh">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-company" class="form-label" data-i18n="lblCompany">Société / Organisation *</label>
+                            <input type="text" id="input-company" name="company" required autocomplete="organization" class="form-control" placeholder="EDF, Rio Tinto, Andritz…" data-i18n-placeholder="inputCompanyPh">
+                        </div>
+                    </div>
 
-                <div class="mfg-card europe bg-white p-4 rounded-lg shadow-sm border border-gray-200">
-                    <span class="text-xs text-gray-400 uppercase font-bold" id="mfg-4-loc">Europe — France</span>
-                    <h4 class="font-bold text-brand-blue text-lg">Jone Orti</h4>
-                    <p class="text-xs text-gray-600 mt-1" id="mfg-4-desc">Suivi de fabrication stators et rotors.</p>
-                </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="input-email" class="form-label" data-i18n="lblEmail">Email professionnel *</label>
+                            <input type="email" id="input-email" name="email" required autocomplete="email" class="form-control" placeholder="j.dupont@entreprise.com" data-i18n-placeholder="inputEmailPh">
+                        </div>
+                        <div class="form-group">
+                            <label for="select-type" class="form-label" data-i18n="lblType">Type de Mission</label>
+                            <select id="select-type" name="mission_type" class="form-control">
+                                <option value="Revue documentaire" data-i18n="opt0">Revue documentaire</option>
+                                <option value="Inspections en usine" data-i18n="opt1">Inspections en usine</option>
+                                <option value="Demande libre" data-i18n="opt2">Demande libre</option>
+                            </select>
+                        </div>
+                    </div>
 
-                <div class="mfg-card europe bg-white p-4 rounded-lg shadow-sm border border-gray-200">
-                    <span class="text-xs text-gray-400 uppercase font-bold" id="mfg-5-loc">Europe — France</span>
-                    <h4 class="font-bold text-brand-blue text-lg">TDV</h4>
-                    <p class="text-xs text-gray-600 mt-1" id="mfg-5-desc">Suivi du soudage (laser) des distanceurs sur les tôles de ventilations.</p>
-                </div>
+                    <div class="form-group form-group-full">
+                        <label for="input-msg" class="form-label" data-i18n="lblMsg">Détails de la mission (Projet, site, planning)</label>
+                        <textarea id="input-msg" rows="4" name="message" class="form-control" placeholder="Ex : Inspection visuelle et essais BT/HT pour alternateurs…" data-i18n-placeholder="inputMsgPh"></textarea>
+                    </div>
 
-                <div class="mfg-card asia bg-white p-4 rounded-lg shadow-sm border border-gray-200">
-                    <span class="text-xs text-gray-400 uppercase font-bold" id="mfg-6-loc">Asie — Inde</span>
-                    <h4 class="font-bold text-brand-blue text-lg">Andritz Hydro Mandideep</h4>
-                    <p class="text-xs text-gray-600 mt-1" id="mfg-6-desc">Suivi de fabrication stators et rotors.</p>
-                </div>
+                    <button type="submit" id="form-btn" class="btn btn-submit" data-i18n="formBtn">
+                        Envoyer la demande d'expertise
+                    </button>
 
-                <div class="mfg-card americas bg-white p-4 rounded-lg shadow-sm border border-gray-200">
-                    <span class="text-xs text-gray-400 uppercase font-bold" id="mfg-7-loc">Amériques — Brésil</span>
-                    <h4 class="font-bold text-brand-blue text-lg">GE Hydro Taubaté</h4>
-                    <p class="text-xs text-gray-600 mt-1" id="mfg-7-desc">Suivi de fabrication stators et rotors.</p>
-                </div>
+                    <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+
+                    <p class="form-gdpr">
+                        <span data-i18n="gdprNotice">Les informations recueillies via ce formulaire sont utilisées uniquement pour répondre à votre demande d'expertise et ne sont jamais cédées à des tiers.</span>
+                        <button type="button" class="link-inline" onclick="openLegalModal()" data-i18n="gdprLink">En savoir plus (RGPD &amp; Mentions légales)</button>.
+                    </p>
+                </form>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Contact Section / Form -->
-    <section id="contact" class="py-16 bg-white">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-10">
-                <h2 class="text-3xl font-bold text-brand-blue" id="form-title">Demander une Intervention ou un Audit</h2>
-                <p class="text-gray-600 mt-2" id="form-sub">Formulez votre besoin d'inspection en usine ou de contrôle qualité d'alternateurs.</p>
-            </div>
-
-            <!-- Formulaire relié nativement à Formspree -->
-            <form id="inspection-form" action="https://formspree.io/f/mkjrobqv" method="POST" class="bg-gray-50 p-8 rounded-2xl border border-gray-200 shadow-sm space-y-6">
-                <div class="grid sm:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase mb-2" id="lbl-name">Nom complet *</label>
-                        <input type="text" name="name" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-cyan focus:outline-none" placeholder="Ing. Jean Dupont" id="input-name">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase mb-2" id="lbl-company">Société / Organisation *</label>
-                        <input type="text" name="company" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-cyan focus:outline-none" placeholder="EDF, Rio Tinto, Andritz..." id="input-company">
-                    </div>
-                </div>
-
-                <div class="grid sm:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase mb-2" id="lbl-email">Email professionnel *</label>
-                        <input type="email" name="email" required class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-cyan focus:outline-none" placeholder="j.dupont@company.com">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-gray-700 uppercase mb-2" id="lbl-type">Type de Mission</label>
-                        <select name="mission_type" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-cyan focus:outline-none bg-white" id="select-type">
-                            <option value="Revue documentaire">Revue documentaire</option>
-                            <option value="Inspections en usine">Inspections en usine</option>
-                            <option value="Demande libre">Demande libre</option>
-                        </select>
-                    </div>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <p class="footer-brand">HydroAlt Consulting</p>
+                    <p class="footer-desc" data-i18n="footerDesc">
+                        Expertise technique indépendante dédiée à la revue documentaire, au suivi de fabrication, au contrôle qualité, aux inspections visuelles et aux essais de recette d'alternateurs hydroélectriques.
+                    </p>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-2" id="lbl-msg">Détails de la mission (Projet, site, planning)</label>
-                    <textarea rows="4" name="message" class="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-cyan focus:outline-none" placeholder="Ex: Inspection visuelle et essais BT/HT pour alternateurs..." id="input-msg"></textarea>
+                    <h2 class="footer-heading" data-i18n="footerContactTitle">Contact Direct</h2>
+                    <p class="footer-contact-line"><strong>Raphaël Déglise-Favre</strong></p>
+                    <p class="footer-contact-line" data-i18n="footerRole">Expert Indépendant Alternateurs Hydroélectriques</p>
+                    <a href="mailto:contact@hydroalt-consulting.com" class="footer-mail-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        <span>contact@hydroalt-consulting.com</span>
+                    </a>
                 </div>
 
-                <button type="submit" class="w-full bg-brand-blue hover:bg-brand-accent text-white font-bold py-3.5 rounded-lg shadow-md transition" id="form-btn">
-                    Envoyer la demande d'expertise
+                <div>
+                    <h2 class="footer-heading" data-i18n="footerNavTitle">Navigation</h2>
+                    <ul class="footer-nav">
+                        <li><a href="#about" data-i18n="fNav1">À propos</a></li>
+                        <li><a href="#services" data-i18n="fNav2">Services</a></li>
+                        <li><a href="#projects" data-i18n="fNav3">Références Projets</a></li>
+                        <li><a href="#manufacturers" data-i18n="fNav4">Constructeurs Audités</a></li>
+                        <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p style="margin: 0;" data-i18n="footerCopy">&copy; 2026 HydroAlt Consulting (Raphaël Déglise-Favre). Tous droits réservés.</p>
+                <button type="button" class="footer-legal-btn" onclick="openLegalModal()" data-i18n="legalBtn">
+                    Mentions légales &amp; Confidentialité (RGPD)
                 </button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-brand-blue text-white py-12 border-t border-brand-accent">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
-            <div>
-                <div class="flex items-center space-x-2 mb-4">
-                    <span class="text-xl font-bold">HydroAlt Consulting</span>
-                </div>
-                <p class="text-xs text-gray-400 leading-relaxed" id="footer-desc">
-                    Expertise technique indépendante dédiée au suivi de fabrication, au contrôle qualité, inspections visuelles et essais de recette d'alternateurs hydroélectriques.
-                </p>
             </div>
-            <div>
-                <h4 class="text-sm font-bold text-brand-cyan uppercase tracking-wider mb-4" id="footer-contact-title">Contact Direct</h4>
-                <p class="text-xs text-gray-300"><strong>Raphaël Déglise-Favre</strong></p>
-                <p class="text-xs text-gray-300 mt-1" id="footer-role">Expert Indépendant Alternateurs Hydroélectriques</p>
-                <p class="text-xs text-gray-300 mt-2"><i class="fa-solid fa-envelope text-brand-cyan mr-2"></i>contact@hydroalt-consulting.com</p>
-            </div>
-            <div>
-                <h4 class="text-sm font-bold text-brand-cyan uppercase tracking-wider mb-4" id="footer-nav-title">Navigation</h4>
-                <ul class="text-xs space-y-2 text-gray-300">
-                    <li><a href="#about" class="hover:underline" id="f-nav-1">À propos</a></li>
-                    <li><a href="#services" class="hover:underline" id="f-nav-2">Services</a></li>
-                    <li><a href="#projects" class="hover:underline" id="f-nav-3">Références Projets</a></li>
-                    <li><a href="#manufacturers" class="hover:underline" id="f-nav-4">Constructeurs Audités</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-white/10 text-center text-xs text-gray-400" id="footer-copy">
-            &copy; 2026 HydroAlt Consulting (Raphaël Déglise-Favre). Tous droits réservés.
         </div>
     </footer>
+
+    <!-- Modale Mentions Légales & Politique de Confidentialité -->
+    <dialog id="legal-modal" class="legal-dialog" aria-labelledby="legal-modal-title">
+        <div class="legal-dialog-header">
+            <h2 id="legal-modal-title" class="legal-dialog-title" data-i18n="legalModalTitle">Mentions légales &amp; Politique de confidentialité</h2>
+            <button type="button" class="legal-close-btn" onclick="closeLegalModal()" aria-label="Fermer" data-i18n-aria="closeAria">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="legal-dialog-body" id="legal-content-fr">
+            <h3>1. Éditeur du site</h3>
+            <p>
+                <strong>HydroAlt Consulting</strong> — Raphaël Déglise-Favre, Expert Indépendant Alternateurs Hydroélectriques.<br>
+                Email : <a href="mailto:contact@hydroalt-consulting.com" class="link-inline">contact@hydroalt-consulting.com</a>
+            </p>
+
+            <h3>2. Hébergement</h3>
+            <p>
+                Ce site est hébergé par <strong>GitHub, Inc. (GitHub Pages)</strong> — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (<a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer" class="link-inline">pages.github.com</a>).
+            </p>
+
+            <h3>3. Propriété intellectuelle</h3>
+            <p>
+                L'ensemble des contenus présents sur ce site (textes, logo vectoriel, structure graphique) est la propriété exclusive d'HydroAlt Consulting, sauf mention contraire. Les marques et noms de sociétés cités appartiennent à leurs propriétaires respectifs et ne sont mentionnés qu'à titre de références professionnelles.
+            </p>
+
+            <h3>4. Protection des données personnelles (RGPD)</h3>
+            <p>
+                Les données saisies dans le formulaire de contact (nom, société, email professionnel, type de mission et message) sont transmises via le service Formspree exclusivement afin de traiter votre demande de renseignements ou de devis. Elles ne sont ni vendues ni cédées à des tiers et sont conservées pendant la durée strictement nécessaire au suivi commercial (maximum 3 ans après le dernier contact).
+            </p>
+            <p>
+                Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'opposition et de suppression de vos données en écrivant à <a href="mailto:contact@hydroalt-consulting.com" class="link-inline">contact@hydroalt-consulting.com</a>. Ce site ne dépose aucun cookie publicitaire ni traceur tiers.
+            </p>
+        </div>
+
+        <div class="legal-dialog-body" id="legal-content-en" hidden>
+            <h3>1. Website Publisher</h3>
+            <p>
+                <strong>HydroAlt Consulting</strong> — Raphaël Déglise-Favre, Independent Hydroelectric Generator Expert.<br>
+                Email: <a href="mailto:contact@hydroalt-consulting.com" class="link-inline">contact@hydroalt-consulting.com</a>
+            </p>
+
+            <h3>2. Hosting</h3>
+            <p>
+                This website is hosted by <strong>GitHub, Inc. (GitHub Pages)</strong> — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (<a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer" class="link-inline">pages.github.com</a>).
+            </p>
+
+            <h3>3. Intellectual Property</h3>
+            <p>
+                All content on this website (texts, vector logo, layout) is the exclusive property of HydroAlt Consulting unless otherwise stated. Company names and trademarks cited remain the property of their respective owners and are mentioned solely as professional references.
+            </p>
+
+            <h3>4. Personal Data &amp; Privacy (GDPR)</h3>
+            <p>
+                Information submitted through the contact form (name, company, business email, mission type, and message) is processed via Formspree solely to respond to your inquiry or quote request. Data is never sold or shared with third parties for marketing purposes and is retained only as long as necessary to handle your request (up to 3 years after last contact).
+            </p>
+            <p>
+                In accordance with GDPR, you may request access, correction, or deletion of your personal data at any time by contacting <a href="mailto:contact@hydroalt-consulting.com" class="link-inline">contact@hydroalt-consulting.com</a>. This website sets no advertising cookies or third-party trackers.
+            </p>
+        </div>
+    </dialog>
 
     <!-- Interactive Scripts -->
     <script>
         let currentLang = 'fr';
+        let activeFilter = 'all';
 
         const i18n = {
             fr: {
                 docTitle: "HydroAlt Consulting | Expert Indépendant Alternateurs Hydroélectriques",
+                metaDesc: "HydroAlt Consulting — Expertise indépendante en revue documentaire, suivi de fabrication usine, contrôle qualité et essais électriques d'alternateurs hydroélectriques par Raphaël Déglise-Favre.",
+                skipLink: "Aller au contenu principal",
+                brandAria: "HydroAlt Consulting — Retour en haut",
+                mainNavAria: "Navigation principale",
+                mobileNavAria: "Navigation mobile",
+                langGroupAria: "Choix de la langue",
+                menuOpenAria: "Ouvrir le menu",
+                menuCloseAria: "Fermer le menu",
+                statsAria: "Chiffres clés",
+                mfgFilterAria: "Filtrer par région",
+                closeAria: "Fermer",
+
                 navAbout: "À propos",
                 navServices: "Expertise",
                 navProjects: "Projets & Clients",
                 navMfg: "Constructeurs Audités",
                 navContact: "Contact",
                 btnQuote: "Demander une expertise",
+
                 heroBadge: "Raphaël Déglise-Favre — Expert Indépendant",
                 heroTitle: "Suivi de Fabrication & Contrôle Qualité des Alternateurs Hydroélectriques",
-                heroSub: "Revue documentaire en amont de la fabrication, suivi de fabrication en usine sur les composants du Stator (bobinage et circuit magnétique) et du Rotor (bobines et masse polaire), suivi des essais électriques sur ces composants en cours de fabrication, suivi des non-conformités jusqu’à la réception de l’alternateur sur site pour tous vos projets hydroélectriques.",
+                heroSub: "De la revue documentaire en amont jusqu'à la réception sur site, j'accompagne vos projets hydroélectriques en usine : contrôle qualité du stator (bobinage et circuit magnétique) et du rotor (bobines et masses polaires), supervision des essais électriques en cours de fabrication et traitement rigoureux des non-conformités.",
                 heroCta1: "Organiser une inspection usine",
                 heroCta2: "Consulter les références",
-                stat1: "Tous Projets",
-                stat2: "Usines Auditées",
-                stat3: "Interventions Globales",
+                pillar1: "Normes IEC & IEEE",
+                pillar2: "Stator, Rotor & Essais BT/HT",
+                pillar3: "Indépendant — Interventions mondiales",
+
+                stat1: "Conformité Normative",
+                statVal2: "15+ Usines",
+                stat2: "Sites Audités",
+                statVal3: "4 Continents",
+                stat3: "Interventions Mondiales",
                 stat4: "Spécialisé Hydroélectricité",
-                
-                // About
+
                 aboutTitle: "L'Expertise HydroAlt Consulting",
                 aboutP1: "Fort d'une expérience pointue auprès des plus grands donneurs d'ordre (EDF, Rio Tinto, Hydro-Québec, …) et équipementiers hydroélectriques mondiaux (Andritz, GE, Donako, Jone Orti, …), HydroAlt Consulting propose une surveillance technique rigoureuse lors des phases critiques de fabrication et de recette des alternateurs.",
                 aboutP2: "De la découpe des tôles magnétiques et de la fabrication du bobinage (barres Roebel ou bobinage à spires) jusqu'aux essais électriques complets en plate-forme d'essai, nous garantissons la conformité absolue aux normes internationales (IEC, IEEE) et à vos cahiers des charges.",
                 feat1: "Inspection visuelle et contrôle dimensionnel rigoureux des stators et rotors.",
                 feat2: "Supervision des essais haute et basse tension (résistance d'isolement, impédance, décharges partielles, onde de choc, tangente Delta, …).",
+                feat3: "Revue documentaire amont et suivi complet des fiches de non-conformité jusqu'à la réception site.",
                 domTitle: "Domaines d'Intervention Industrielle",
                 dom1T: "Projets Hydroélectriques",
-                dom1D: "Station de Transfert d’Energie par Pompage (STEP)",
+                dom1D: "Stations de Transfert d'Énergie par Pompage (STEP) et centrales hydroélectriques de toutes puissances.",
                 dom2T: "Audit de Fabrication en Usine",
                 dom2D: "Vérification des processus de fabrication, qualification des fournisseurs et sous-traitants.",
                 dom3T: "Inspections Visuelles & Protocoles d'Essais",
                 dom3D: "Suivi des contrôles visuels de réception, supervision des essais basse et haute tension.",
 
-                // Services
                 servTitle: "Services d'Inspection & Protocoles d'Essais",
                 servSub: "Un accompagnement sur mesure intégrant l'inspection visuelle et la validation complète des essais électriques.",
                 s1T: "Inspection Visuelle & Métrologie",
@@ -465,37 +2038,51 @@
                 s2T: "Essais Basse Tension (BT)",
                 s2D: "Supervision des essais de résistance d'isolement, résistance ohmique des enroulements, magnétisation du circuit magnétique, impédance, …",
                 s3T: "Essais Haute Tension (HT)",
-                s3D: "Supervision des essais de tenue diélectrique, de mesure du facteur de dissipation (Tan Delta), de mesures des décharges partielles, des essais onde de choc sur les bobines du stator ainsi que les bobines polaires. Contrôle de l’effet Corona à la caméra UV.",
+                s3D: "Supervision des essais de tenue diélectrique, de mesure du facteur de dissipation (Tan Delta), de mesures des décharges partielles, des essais onde de choc sur les bobines du stator ainsi que les bobines polaires. Contrôle de l'effet Corona à la caméra UV.",
 
-                // Projects
+                procTitle: "Déroulement d'une Mission de Surveillance",
+                proc1T: "Revue documentaire",
+                proc1D: "Analyse des plans d'inspection (ITP), procédures qualité et spécifications techniques avant lancement.",
+                proc2T: "Suivi de fabrication",
+                proc2D: "Points d'arrêt et inspections visuelles/dimensionnelles sur composants stator et rotor en atelier.",
+                proc3T: "Essais électriques",
+                proc3D: "Supervision des essais BT et HT sur composants et validation des procès-verbaux de recette.",
+                proc4T: "Non-conformités & Réception",
+                proc4D: "Suivi des actions correctives et clôture des écarts jusqu'à la réception de l'alternateur sur site.",
+
                 projTitle: "Projets Récents & Références",
                 projSub: "Découvrez quelques interventions emblématiques réalisées sur des alternateurs hydroélectriques d'envergure.",
                 p1Tag: "Chine / STEP",
+                p1Title: "STEP Fengning",
                 p1Desc: "Suivi de fabrication d'alternateurs pour la plus grande centrale de pompage-turbinage du monde (3 600 MW).",
-                p1Tech: "Technologie: STEP / Vitesse Variable",
+                p1Tech: "Technologie : STEP / Vitesse Variable",
+                p1Unit: "300 MW / Unité",
                 p2Tag: "Australie",
                 p2Desc: "Suivi de la fabrication de 120 pôles rotor répartis sur 10 unités hydroélectriques majeures.",
-                p2Tech: "Composants: 120 Pôles Rotor",
+                p2Tech: "Composants : 120 Pôles Rotor",
                 p2Unit: "10 Unités",
                 p3Tag: "Émirats Arabes Unis",
+                p3Title: "STEP Hatta (250 MW)",
                 p3Desc: "Suivi de fabrication des alternateurs en usine pour la première centrale de pompage-turbinage de la région du Golfe.",
-                p3Tech: "Technologie: Vitesse Variable",
+                p3Tech: "Technologie : Vitesse Variable",
                 p4Tag: "France / EDF",
                 p4Title: "Parc Hydroélectrique EDF",
                 p4Desc: "Suivi de fabrication de stators neufs et réhabilitation de grands alternateurs du parc français.",
-                p4Tech: "Clients: EDF / Turbiniers",
+                p4Tech: "Clients : EDF / Turbiniers",
+                p4Unit: "Multi-sites",
                 p5Tag: "International",
                 p5Desc: "Suivi de fabrication et réception des stators en usine pour des alternateurs alimentant les installations industrielles.",
-                p5Tech: "Client: Rio Tinto",
+                p5Tech: "Client : Rio Tinto",
                 p5Unit: "Toutes Puissances",
 
-                // Manufacturers
                 mfgTitle: "Usines & Constructeurs Audités",
-                mfgSub: "Filtrer les sites de fabrication d'alternateurs où nous sommes intervenus pour des audits et contrôles usine.",
+                mfgSub: "Sélection parmi plus de 15 usines et sites de fabrication d'alternateurs où nous sommes intervenus pour des audits et contrôles qualité.",
                 btnMfgAll: "Tous",
                 btnMfgEur: "Europe",
                 btnMfgAsia: "Asie & Moyen-Orient",
                 btnMfgAme: "Amériques",
+                mfgCountSingle: "1 site affiché",
+                mfgCountPlural: "{n} sites affichés",
                 mfg1Loc: "Europe — Autriche / Allemagne",
                 mfg1Desc: "Suivi de fabrication stators et rotors.",
                 mfg2Loc: "Europe — Croatie",
@@ -505,30 +2092,35 @@
                 mfg4Loc: "Europe — France",
                 mfg4Desc: "Suivi de fabrication stators et rotors.",
                 mfg5Loc: "Europe — France",
-                mfg5Desc: "Suivi du soudage (laser) des distanceurs sur les tôles de ventilations.",
+                mfg5Desc: "Suivi du soudage laser des distanceurs sur les tôles de ventilation.",
                 mfg6Loc: "Asie — Inde",
                 mfg6Desc: "Suivi de fabrication stators et rotors.",
                 mfg7Loc: "Amériques — Brésil",
                 mfg7Desc: "Suivi de fabrication stators et rotors.",
 
-                // Form
                 formTitle: "Demander une Intervention ou un Audit",
                 formSub: "Formulez votre besoin d'inspection en usine ou de contrôle qualité d'alternateurs.",
+                formSubject: "Nouvelle demande d'expertise — HydroAlt Consulting",
                 lblName: "Nom complet *",
                 inputNamePh: "Ing. Jean Dupont",
                 lblCompany: "Société / Organisation *",
-                inputCompanyPh: "EDF, Rio Tinto, Andritz...",
+                inputCompanyPh: "EDF, Rio Tinto, Andritz…",
                 lblEmail: "Email professionnel *",
+                inputEmailPh: "j.dupont@entreprise.com",
                 lblType: "Type de Mission",
                 opt0: "Revue documentaire",
                 opt1: "Inspections en usine",
                 opt2: "Demande libre",
                 lblMsg: "Détails de la mission (Projet, site, planning)",
-                inputMsgPh: "Ex: Inspection visuelle et essais BT/HT pour alternateurs...",
+                inputMsgPh: "Ex : Inspection visuelle et essais BT/HT pour alternateurs…",
                 formBtn: "Envoyer la demande d'expertise",
+                formSending: "Envoi en cours…",
+                formSuccess: "Merci ! Votre demande d'expertise a bien été envoyée. Raphaël Déglise-Favre vous répondra dans les plus brefs délais.",
+                formError: "Une erreur est survenue lors de l'envoi. Veuillez réessayer ou écrire directement à contact@hydroalt-consulting.com.",
+                gdprNotice: "Les informations recueillies via ce formulaire sont utilisées uniquement pour répondre à votre demande d'expertise et ne sont jamais cédées à des tiers.",
+                gdprLink: "En savoir plus (RGPD & Mentions légales)",
 
-                // Footer
-                footerDesc: "Expertise technique indépendante dédiée au suivi de fabrication, au contrôle qualité, inspections visuelles et essais de recette d'alternateurs hydroélectriques.",
+                footerDesc: "Expertise technique indépendante dédiée à la revue documentaire, au suivi de fabrication, au contrôle qualité, aux inspections visuelles et aux essais de recette d'alternateurs hydroélectriques.",
                 footerContactTitle: "Contact Direct",
                 footerRole: "Expert Indépendant Alternateurs Hydroélectriques",
                 footerNavTitle: "Navigation",
@@ -536,41 +2128,61 @@
                 fNav2: "Services",
                 fNav3: "Références Projets",
                 fNav4: "Constructeurs Audités",
-                footerCopy: "© 2026 HydroAlt Consulting (Raphaël Déglise-Favre). Tous droits réservés."
+                footerCopy: "© 2026 HydroAlt Consulting (Raphaël Déglise-Favre). Tous droits réservés.",
+                legalBtn: "Mentions légales & Confidentialité (RGPD)",
+                legalModalTitle: "Mentions légales & Politique de confidentialité"
             },
             en: {
                 docTitle: "HydroAlt Consulting | Independent Hydroelectric Generator Expert",
-                navAbout: "About Us",
+                metaDesc: "HydroAlt Consulting — Independent expertise in documentary review, factory manufacturing oversight, quality control, and electrical testing of hydroelectric generators by Raphaël Déglise-Favre.",
+                skipLink: "Skip to main content",
+                brandAria: "HydroAlt Consulting — Back to top",
+                mainNavAria: "Main navigation",
+                mobileNavAria: "Mobile navigation",
+                langGroupAria: "Language selection",
+                menuOpenAria: "Open menu",
+                menuCloseAria: "Close menu",
+                statsAria: "Key figures",
+                mfgFilterAria: "Filter by region",
+                closeAria: "Close",
+
+                navAbout: "About",
                 navServices: "Expertise",
                 navProjects: "Projects & Clients",
                 navMfg: "Audited Factories",
                 navContact: "Contact",
                 btnQuote: "Request Inspection",
+
                 heroBadge: "Raphaël Déglise-Favre — Independent Expert",
                 heroTitle: "Manufacturing Oversight & Quality Control for Hydroelectric Generators",
-                heroSub: "Documentary review prior to manufacturing, factory manufacturing oversight on Stator components (windings and magnetic core) and Rotor components (coils and pole bodies), electrical testing oversight during manufacturing, non-conformance tracking up to site acceptance of the generator for all your hydroelectric projects.",
+                heroSub: "From pre-manufacturing documentary review to site acceptance, I support your hydroelectric projects on the shop floor: stator (windings and magnetic core) and rotor (coils and pole bodies) quality oversight, electrical testing supervision, and rigorous non-conformance tracking.",
                 heroCta1: "Arrange Factory Inspection",
                 heroCta2: "View References",
-                stat1: "All Projects",
-                stat2: "Audited Factories",
+                pillar1: "IEC & IEEE Standards",
+                pillar2: "Stator, Rotor & LV/HV Tests",
+                pillar3: "Independent — Worldwide Reach",
+
+                stat1: "Standards Compliance",
+                statVal2: "15+ Factories",
+                stat2: "Audited Plants",
+                statVal3: "4 Continents",
                 stat3: "Global Reach",
                 stat4: "100% Hydro Focused",
-                
-                // About
+
                 aboutTitle: "HydroAlt Consulting Expertise",
                 aboutP1: "Backed by extensive field experience with major owners (EDF, Rio Tinto, Hydro-Québec, …) and global hydro equipment OEMs (Andritz, GE, Donako, Jone Orti, …), HydroAlt Consulting provides rigorous technical oversight during critical generator manufacturing and testing phases.",
                 aboutP2: "From magnetic lamination stamping and winding manufacturing (Roebel bars or form-wound coils) to complete electrical test-bed procedures, we ensure full compliance with international standards (IEC, IEEE) and your technical specifications.",
                 feat1: "Visual inspection and precise dimensional verification of stators and rotors.",
                 feat2: "Supervision of high and low-voltage tests (insulation resistance, impedance, partial discharge, surge test, Tan Delta, …).",
+                feat3: "Pre-manufacturing documentary review and end-to-end non-conformance tracking up to site acceptance.",
                 domTitle: "Industrial Scope of Intervention",
                 dom1T: "Hydroelectric Projects",
-                dom1D: "Pumped Storage Plants (PSP)",
+                dom1D: "Pumped Storage Plants (PSP) and conventional hydroelectric power plants of all capacities.",
                 dom2T: "Factory Manufacturing Audits",
                 dom2D: "Verification of manufacturing processes, vendor & subcontractor qualification.",
                 dom3T: "Visual Inspections & Test Protocols",
                 dom3D: "Visual acceptance controls, low-voltage testing supervision, and high-voltage validation.",
 
-                // Services
                 servTitle: "Inspection Services & Testing Protocols",
                 servSub: "Tailored technical support integrating visual inspection and complete electrical test validation.",
                 s1T: "Visual Inspection & Metrology",
@@ -580,35 +2192,49 @@
                 s3T: "High-Voltage (HV) Testing",
                 s3D: "Supervision of dielectric withstand tests, dissipation factor (Tan Delta) measurements, partial discharge measurements, surge tests on stator and pole coils. UV camera Corona effect inspection.",
 
-                // Projects
+                procTitle: "End-to-End Oversight Process",
+                proc1T: "Documentary Review",
+                proc1D: "Review of Inspection & Test Plans (ITPs), quality procedures, and technical specifications prior to launch.",
+                proc2T: "Shop-Floor Oversight",
+                proc2D: "Hold points and visual/dimensional inspections on stator and rotor components during manufacturing.",
+                proc3T: "Electrical Testing",
+                proc3D: "Supervision of LV and HV tests on components and validation of factory acceptance test reports.",
+                proc4T: "NCR & Site Acceptance",
+                proc4D: "Tracking of corrective actions and closure of non-conformances through to site acceptance.",
+
                 projTitle: "Recent Projects & References",
-                projSub: "Discover key interventions carried out on hydroelectric generators worldwide.",
+                projSub: "Discover key interventions carried out on major hydroelectric generators worldwide.",
                 p1Tag: "China / Pumped Storage",
+                p1Title: "Fengning PSP",
                 p1Desc: "Manufacturing oversight of generators for the world's largest pumped-storage plant (3,600 MW).",
                 p1Tech: "Technology: PSP / Variable Speed",
+                p1Unit: "300 MW / Unit",
                 p2Tag: "Australia",
                 p2Desc: "Manufacturing oversight of 120 rotor poles across 10 major hydroelectric units.",
                 p2Tech: "Components: 120 Rotor Poles",
                 p2Unit: "10 Units",
                 p3Tag: "United Arab Emirates",
+                p3Title: "Hatta PSP (250 MW)",
                 p3Desc: "Factory manufacturing oversight of generators for the Arabian Gulf region's first pumped-storage plant.",
                 p3Tech: "Technology: Variable Speed",
                 p4Tag: "France / EDF",
                 p4Title: "EDF Hydroelectric Fleet",
                 p4Desc: "Manufacturing oversight for new stators and major generator overhauls across the French hydro fleet.",
-                p4Tech: "Clients: EDF / Turbinemakers",
+                p4Tech: "Clients: EDF / Hydro OEMs",
+                p4Unit: "Multi-site",
                 p5Tag: "International",
                 p5Desc: "Factory manufacturing oversight and stator acceptance for generators supplying large industrial complexes.",
                 p5Tech: "Client: Rio Tinto",
                 p5Unit: "All Capacities",
 
-                // Manufacturers
                 mfgTitle: "Audited Factories & Manufacturers",
-                mfgSub: "Filter the generator manufacturing plants where we have performed technical audits and shop inspections.",
+                mfgSub: "Selection from over 15 generator manufacturing plants audited worldwide for quality control and shop inspections.",
                 btnMfgAll: "All",
                 btnMfgEur: "Europe",
                 btnMfgAsia: "Asia & Middle East",
                 btnMfgAme: "Americas",
+                mfgCountSingle: "1 site shown",
+                mfgCountPlural: "{n} sites shown",
                 mfg1Loc: "Europe — Austria / Germany",
                 mfg1Desc: "Manufacturing oversight of stators and rotors.",
                 mfg2Loc: "Europe — Croatia",
@@ -624,189 +2250,255 @@
                 mfg7Loc: "Americas — Brazil",
                 mfg7Desc: "Manufacturing oversight of stators and rotors.",
 
-                // Form
                 formTitle: "Request an Inspection or Technical Audit",
                 formSub: "Submit your requirements for shop inspection or generator quality control.",
+                formSubject: "New expertise request — HydroAlt Consulting",
                 lblName: "Full Name *",
                 inputNamePh: "Eng. John Doe",
                 lblCompany: "Company / Organization *",
-                inputCompanyPh: "EDF, Rio Tinto, Andritz...",
+                inputCompanyPh: "EDF, Rio Tinto, Andritz…",
                 lblEmail: "Professional Email *",
+                inputEmailPh: "j.doe@company.com",
                 lblType: "Type of Mission",
                 opt0: "Documentary review",
                 opt1: "Factory inspections",
                 opt2: "Open request",
                 lblMsg: "Mission Details (Project, location, schedule)",
-                inputMsgPh: "E.g.: Visual inspection and LV/HV testing for generators...",
+                inputMsgPh: "E.g.: Visual inspection and LV/HV testing for generators…",
                 formBtn: "Submit Expertise Request",
+                formSending: "Sending…",
+                formSuccess: "Thank you! Your expertise request has been sent. Raphaël Déglise-Favre will get back to you shortly.",
+                formError: "An error occurred while sending your message. Please try again or email contact@hydroalt-consulting.com directly.",
+                gdprNotice: "Information submitted through this form is used solely to respond to your inquiry and is never shared with third parties.",
+                gdprLink: "Learn more (GDPR & Legal Notice)",
 
-                // Footer
-                footerDesc: "Independent technical expertise dedicated to manufacturing oversight, quality control, visual inspections, and acceptance testing of hydroelectric generators.",
+                footerDesc: "Independent technical expertise dedicated to documentary review, manufacturing oversight, quality control, visual inspections, and acceptance testing of hydroelectric generators.",
                 footerContactTitle: "Direct Contact",
                 footerRole: "Independent Hydroelectric Generator Expert",
                 footerNavTitle: "Navigation",
-                fNav1: "About Us",
+                fNav1: "About",
                 fNav2: "Services",
                 fNav3: "Project References",
                 fNav4: "Audited Factories",
-                footerCopy: "© 2026 HydroAlt Consulting (Raphaël Déglise-Favre). All rights reserved."
+                footerCopy: "© 2026 HydroAlt Consulting (Raphaël Déglise-Favre). All rights reserved.",
+                legalBtn: "Legal Notice & Privacy Policy (GDPR)",
+                legalModalTitle: "Legal Notice & Privacy Policy"
             }
         };
 
-        function toggleLanguage() {
-            currentLang = currentLang === 'fr' ? 'en' : 'fr';
-            const t = i18n[currentLang];
+        /* =====================================================================
+           Language Management (URL ?lang=, localStorage, HTML lang attribute)
+           ===================================================================== */
+        function setLanguage(lang, persist = true) {
+            if (!i18n[lang]) return;
+            currentLang = lang;
+            const t = i18n[lang];
 
-            // Global
+            document.documentElement.lang = lang;
             document.title = t.docTitle;
-            document.getElementById('nav-about').innerText = t.navAbout;
-            document.getElementById('nav-services').innerText = t.navServices;
-            document.getElementById('nav-projects').innerText = t.navProjects;
-            document.getElementById('nav-mfg').innerText = t.navMfg;
-            document.getElementById('nav-contact').innerText = t.navContact;
-            document.getElementById('btn-quote').innerText = t.btnQuote;
+            const metaDesc = document.getElementById('meta-description');
+            if (metaDesc) metaDesc.setAttribute('content', t.metaDesc);
 
-            // Hero
-            document.getElementById('hero-badge').innerText = t.heroBadge;
-            document.getElementById('hero-title').innerText = t.heroTitle;
-            document.getElementById('hero-subtitle').innerText = t.heroSub;
-            document.getElementById('hero-cta-1').innerText = t.heroCta1;
-            document.getElementById('hero-cta-2').innerText = t.heroCta2;
+            const formSubject = document.getElementById('form-subject');
+            if (formSubject) formSubject.value = t.formSubject;
 
-            // Stats
-            document.getElementById('stat-val-1').innerText = currentLang === 'fr' ? 'Global' : 'Global';
-            document.getElementById('stat-1').innerText = t.stat1;
-            document.getElementById('stat-val-2').innerText = currentLang === 'fr' ? '15+ Usines' : '15+ Factories';
-            document.getElementById('stat-2').innerText = t.stat2;
-            document.getElementById('stat-val-3').innerText = currentLang === 'fr' ? 'Monde' : 'Global';
-            document.getElementById('stat-3').innerText = t.stat3;
-            document.getElementById('stat-val-4').innerText = '100%';
-            document.getElementById('stat-4').innerText = t.stat4;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key] !== undefined) {
+                    el.textContent = t[key];
+                }
+            });
 
-            // About
-            document.getElementById('about-title').innerText = t.aboutTitle;
-            document.getElementById('about-p1').innerText = t.aboutP1;
-            document.getElementById('about-p2').innerText = t.aboutP2;
-            document.getElementById('feat-1').innerText = t.feat1;
-            document.getElementById('feat-2').innerText = t.feat2;
-            document.getElementById('dom-title').innerText = t.domTitle;
-            document.getElementById('dom-1-t').innerText = t.dom1T;
-            document.getElementById('dom-1-d').innerText = t.dom1D;
-            document.getElementById('dom-2-t').innerText = t.dom2T;
-            document.getElementById('dom-2-d').innerText = t.dom2D;
-            document.getElementById('dom-3-t').innerText = t.dom3T;
-            document.getElementById('dom-3-d').innerText = t.dom3D;
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (t[key] !== undefined) {
+                    el.setAttribute('placeholder', t[key]);
+                }
+            });
 
-            // Services
-            document.getElementById('serv-title').innerText = t.servTitle;
-            document.getElementById('serv-sub').innerText = t.servSub;
-            document.getElementById('s1-t').innerText = t.s1T;
-            document.getElementById('s1-d').innerText = t.s1D;
-            document.getElementById('s2-t').innerText = t.s2T;
-            document.getElementById('s2-d').innerText = t.s2D;
-            document.getElementById('s3-t').innerText = t.s3T;
-            document.getElementById('s3-d').innerText = t.s3D;
+            document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria');
+                if (t[key] !== undefined) {
+                    el.setAttribute('aria-label', t[key]);
+                }
+            });
 
-            // Projects
-            document.getElementById('proj-title').innerText = t.projTitle;
-            document.getElementById('proj-sub').innerText = t.projSub;
-            document.getElementById('p1-tag').innerText = t.p1Tag;
-            document.getElementById('p1-desc').innerText = t.p1Desc;
-            document.getElementById('p1-tech').innerText = t.p1Tech;
-            document.getElementById('p2-tag').innerText = t.p2Tag;
-            document.getElementById('p2-desc').innerText = t.p2Desc;
-            document.getElementById('p2-tech').innerText = t.p2Tech;
-            document.getElementById('p2-unit').innerText = t.p2Unit;
-            document.getElementById('p3-tag').innerText = t.p3Tag;
-            document.getElementById('p3-desc').innerText = t.p3Desc;
-            document.getElementById('p3-tech').innerText = t.p3Tech;
-            document.getElementById('p4-tag').innerText = t.p4Tag;
-            document.getElementById('p4-title').innerText = t.p4Title;
-            document.getElementById('p4-desc').innerText = t.p4Desc;
-            document.getElementById('p4-tech').innerText = t.p4Tech;
-            document.getElementById('p5-tag').innerText = t.p5Tag;
-            document.getElementById('p5-desc').innerText = t.p5Desc;
-            document.getElementById('p5-tech').innerText = t.p5Tech;
-            document.getElementById('p5-unit').innerText = t.p5Unit;
+            // Sync language toggle buttons
+            document.getElementById('btn-lang-fr').setAttribute('aria-pressed', String(lang === 'fr'));
+            document.getElementById('btn-lang-en').setAttribute('aria-pressed', String(lang === 'en'));
 
-            // Manufacturers
-            document.getElementById('mfg-title').innerText = t.mfgTitle;
-            document.getElementById('mfg-sub').innerText = t.mfgSub;
-            document.getElementById('btn-mfg-all').innerText = t.btnMfgAll;
-            document.getElementById('btn-mfg-eur').innerText = t.btnMfgEur;
-            document.getElementById('btn-mfg-asia').innerText = t.btnMfgAsia;
-            document.getElementById('btn-mfg-ame').innerText = t.btnMfgAme;
-            document.getElementById('mfg-1-loc').innerText = t.mfg1Loc;
-            document.getElementById('mfg-1-desc').innerText = t.mfg1Desc;
-            document.getElementById('mfg-2-loc').innerText = t.mfg2Loc;
-            document.getElementById('mfg-2-desc').innerText = t.mfg2Desc;
-            document.getElementById('mfg-3-loc').innerText = t.mfg3Loc;
-            document.getElementById('mfg-3-desc').innerText = t.mfg3Desc;
-            document.getElementById('mfg-4-loc').innerText = t.mfg4Loc;
-            document.getElementById('mfg-4-desc').innerText = t.mfg4Desc;
-            document.getElementById('mfg-5-loc').innerText = t.mfg5Loc;
-            document.getElementById('mfg-5-desc').innerText = t.mfg5Desc;
-            document.getElementById('mfg-6-loc').innerText = t.mfg6Loc;
-            document.getElementById('mfg-6-desc').innerText = t.mfg6Desc;
-            document.getElementById('mfg-7-loc').innerText = t.mfg7Loc;
-            document.getElementById('mfg-7-desc').innerText = t.mfg7Desc;
+            // Sync legal modal language block
+            document.getElementById('legal-content-fr').hidden = (lang !== 'fr');
+            document.getElementById('legal-content-en').hidden = (lang !== 'en');
 
-            // Form
-            document.getElementById('form-title').innerText = t.formTitle;
-            document.getElementById('form-sub').innerText = t.formSub;
-            document.getElementById('lbl-name').innerText = t.lblName;
-            document.getElementById('input-name').placeholder = t.inputNamePh;
-            document.getElementById('lbl-company').innerText = t.lblCompany;
-            document.getElementById('input-company').placeholder = t.inputCompanyPh;
-            document.getElementById('lbl-email').innerText = t.lblEmail;
-            document.getElementById('lbl-type').innerText = t.lblType;
-            
-            const selectType = document.getElementById('select-type');
-            selectType.options[0].text = t.opt0;
-            selectType.options[1].text = t.opt1;
-            selectType.options[2].text = t.opt2;
+            // Update dynamic filter counter
+            updateMfgCount();
 
-            document.getElementById('lbl-msg').innerText = t.lblMsg;
-            document.getElementById('input-msg').placeholder = t.inputMsgPh;
-            document.getElementById('form-btn').innerText = t.formBtn;
+            if (persist) {
+                try {
+                    localStorage.setItem('hydroalt_lang', lang);
+                } catch (_) {
+                    /* ignore storage errors in restricted contexts */
+                }
+            }
+        }
 
-            // Footer
-            document.getElementById('footer-desc').innerText = t.footerDesc;
-            document.getElementById('footer-contact-title').innerText = t.footerContactTitle;
-            document.getElementById('footer-role').innerText = t.footerRole;
-            document.getElementById('footer-nav-title').innerText = t.footerNavTitle;
-            document.getElementById('f-nav-1').innerText = t.fNav1;
-            document.getElementById('f-nav-2').innerText = t.fNav2;
-            document.getElementById('f-nav-3').innerText = t.fNav3;
-            document.getElementById('f-nav-4').innerText = t.fNav4;
-            document.getElementById('footer-copy').innerText = t.footerCopy;
+        function initLanguage() {
+            const params = new URLSearchParams(window.location.search);
+            const urlLang = params.get('lang');
+            if (urlLang === 'en' || urlLang === 'fr') {
+                setLanguage(urlLang, true);
+                return;
+            }
+            try {
+                const saved = localStorage.getItem('hydroalt_lang');
+                if (saved === 'en' || saved === 'fr') {
+                    setLanguage(saved, false);
+                    return;
+                }
+            } catch (_) {
+                /* ignore */
+            }
+            const browserLang = (navigator.language || 'fr').toLowerCase();
+            if (browserLang.startsWith('en')) {
+                setLanguage('en', false);
+            } else {
+                setLanguage('fr', false);
+            }
+        }
 
-            // Button label
-            document.getElementById('lang-btn').innerText = currentLang === 'fr' ? 'English / Français' : 'Français / English';
+        /* =====================================================================
+           Mobile Navigation Drawer
+           ===================================================================== */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-menu-open');
+        const iconClose = document.getElementById('icon-menu-close');
+
+        function setMobileMenuOpen(isOpen) {
+            mobileMenu.hidden = !isOpen;
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+            mobileMenuBtn.setAttribute('aria-label', i18n[currentLang][isOpen ? 'menuCloseAria' : 'menuOpenAria']);
+            iconOpen.hidden = isOpen;
+            iconClose.hidden = !isOpen;
+        }
+
+        mobileMenuBtn.addEventListener('click', () => {
+            setMobileMenuOpen(mobileMenu.hidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => setMobileMenuOpen(false));
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !mobileMenu.hidden) {
+                setMobileMenuOpen(false);
+                mobileMenuBtn.focus();
+            }
+        });
+
+        /* =====================================================================
+           Manufacturers Filter (Zero Hover Bug + Live Count)
+           ===================================================================== */
+        function updateMfgCount() {
+            const visibleCount = document.querySelectorAll('.mfg-card:not([hidden])').length;
+            const t = i18n[currentLang];
+            const text = visibleCount === 1
+                ? t.mfgCountSingle
+                : t.mfgCountPlural.replace('{n}', String(visibleCount));
+            document.getElementById('mfg-count').textContent = text;
         }
 
         function filterMfg(category) {
+            activeFilter = category;
             const cards = document.querySelectorAll('.mfg-card');
             const btns = document.querySelectorAll('.mfg-btn');
 
             btns.forEach(btn => {
-                if (btn.getAttribute('data-filter') === category) {
-                    btn.classList.add('bg-brand-blue', 'text-white');
-                    btn.classList.remove('bg-white', 'text-gray-700');
-                } else {
-                    btn.classList.remove('bg-brand-blue', 'text-white');
-                    btn.classList.add('bg-white', 'text-gray-700');
-                }
+                const isActive = btn.getAttribute('data-filter') === category;
+                btn.classList.toggle('is-active', isActive);
+                btn.setAttribute('aria-pressed', String(isActive));
             });
 
             cards.forEach(card => {
-                if (category === 'all' || card.classList.contains(category)) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
+                const match = category === 'all' || card.getAttribute('data-region') === category;
+                card.hidden = !match;
             });
+
+            updateMfgCount();
         }
+
+        /* =====================================================================
+           AJAX Form Submission (Formspree) with Accessible Feedback
+           ===================================================================== */
+        const form = document.getElementById('inspection-form');
+        const submitBtn = document.getElementById('form-btn');
+        const formStatus = document.getElementById('form-status');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const t = i18n[currentLang];
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = t.formSending;
+            formStatus.hidden = true;
+            formStatus.className = 'form-status';
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    form.reset();
+                    formStatus.textContent = t.formSuccess;
+                    formStatus.classList.add('form-status-success');
+                    formStatus.hidden = false;
+                } else {
+                    throw new Error('Form submission error');
+                }
+            } catch (_) {
+                formStatus.textContent = t.formError;
+                formStatus.classList.add('form-status-error');
+                formStatus.hidden = false;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = i18n[currentLang].formBtn;
+            }
+        });
+
+        /* =====================================================================
+           Legal & Privacy Modal (<dialog>)
+           ===================================================================== */
+        const legalModal = document.getElementById('legal-modal');
+
+        function openLegalModal() {
+            if (typeof legalModal.showModal === 'function') {
+                legalModal.showModal();
+            } else {
+                legalModal.setAttribute('open', '');
+            }
+        }
+
+        function closeLegalModal() {
+            if (typeof legalModal.close === 'function') {
+                legalModal.close();
+            } else {
+                legalModal.removeAttribute('open');
+            }
+        }
+
+        legalModal.addEventListener('click', (e) => {
+            if (e.target === legalModal) {
+                closeLegalModal();
+            }
+        });
+
+        // Initialize on load
+        initLanguage();
     </script>
 </body>
 </html>
